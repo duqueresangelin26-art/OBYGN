@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GynObs · Fiches de Révision Complètes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0;--white:#ffffff;--charcoal:#1c1917;--mid:#6b6560;
+  --gyno:#7c3aed;--gyno-l:#ede9fe;--gyno-d:#4c1d95;
+  --obs:#0369a1;--obs-l:#e0f2fe;--obs-d:#0c4a6e;
+  --gold:#d97706;--gold-l:#fef3c7;
+  --green:#16a34a;--red:#dc2626;--teal:#0d9488;
+  --eval:#1e3a5f;--eval-a:#f59e0b;
+  --radius:16px;--shadow:0 4px 24px rgba(0,0,0,.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--charcoal);line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',serif}
+button{cursor:pointer;font-family:'Outfit',sans-serif}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(135deg,#0f0a1e 0%,#1a0a2e 35%,#0a1a2e 70%,#051015 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 2rem;position:relative;overflow:hidden}
+.hero-mesh{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 20% 40%,rgba(124,58,237,.25) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 80% 60%,rgba(3,105,161,.25) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 50% 90%,rgba(217,119,6,.15) 0%,transparent 60%)}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1px);background-size:32px 32px}
+.hero-content{position:relative;z-index:2;max-width:800px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:50px;padding:.4rem 1.2rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:2rem}
+.hero h1{font-size:clamp(3rem,7vw,6rem);font-weight:700;color:#fff;line-height:1.05;margin-bottom:1rem}
+.hero h1 .g{background:linear-gradient(135deg,#c084fc,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero h1 .o{background:linear-gradient(135deg,#38bdf8,#67e8f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.5);margin-bottom:3rem;max-width:500px;margin-left:auto;margin-right:auto}
+.hero-pills{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.hpill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:.7rem 1.2rem;text-align:center}
+.hpill-n{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:#fff;line-height:1}
+.hpill-l{font-size:.68rem;color:rgba(255,255,255,.45);letter-spacing:.12em;text-transform:uppercase;margin-top:.2rem}
+.hero-ctas{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.cta{padding:.8rem 1.8rem;border-radius:50px;font-weight:600;font-size:.88rem;text-decoration:none;display:inline-block;border:none;transition:all .25s}
+.cta-g{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;box-shadow:0 4px 20px rgba(124,58,237,.4)}
+.cta-o{background:linear-gradient(135deg,#0369a1,#0c4a6e);color:#fff;box-shadow:0 4px 20px rgba(3,105,161,.4)}
+.cta-e{background:linear-gradient(135deg,#d97706,#92400e);color:#fff}
+.cta:hover{transform:translateY(-2px);filter:brightness(1.1)}
+
+/* STICKY NAV */
+.snav{position:sticky;top:0;z-index:200;background:rgba(247,245,240,.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,.08);padding:.6rem 1.5rem}
+.snav-in{max-width:1300px;margin:0 auto;display:flex;align-items:center;gap:.6rem;overflow-x:auto;scrollbar-width:none}
+.snav-in::-webkit-scrollbar{display:none}
+.snav-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--charcoal);white-space:nowrap;margin-right:.5rem;flex-shrink:0}
+.snav-btn{padding:.3rem .85rem;border-radius:20px;font-size:.74rem;font-weight:500;border:1px solid transparent;background:none;color:var(--mid);white-space:nowrap;flex-shrink:0;transition:all .2s}
+.snav-btn.g{color:var(--gyno);border-color:#ddd6fe}
+.snav-btn.o{color:var(--obs);border-color:#bae6fd}
+.snav-btn.e{color:var(--eval);border-color:var(--eval-a);background:rgba(245,158,11,.07)}
+.snav-btn:hover{background:var(--light-gray,#f0ede8)}
+
+/* SECTION HEADER */
+.sec-hdr{max-width:1300px;margin:0 auto;padding:3rem 1.5rem 1.5rem}
+.sec-hdr-in{display:flex;align-items:flex-start;gap:1rem}
+.sec-badge{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+.sec-badge.g{background:linear-gradient(135deg,#7c3aed,#6d28d9)}
+.sec-badge.o{background:linear-gradient(135deg,#0369a1,#0c4a6e)}
+.sec-title{font-size:2.2rem;font-weight:700;line-height:1.1}
+.sec-title.g{color:var(--gyno)}
+.sec-title.o{color:var(--obs)}
+.sec-desc{font-size:.9rem;color:var(--mid);margin-top:.3rem}
+
+/* CHAPTERS WRAPPER */
+.chs{max-width:1300px;margin:0 auto;padding:0 1.5rem 4rem;display:flex;flex-direction:column;gap:2rem}
+
+/* CHAPTER BASE */
+.ch{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.ch-hdr{padding:2rem 2rem 1.8rem;display:flex;align-items:center;gap:1.2rem;position:relative;overflow:hidden}
+.ch-hdr::after{position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);font-size:5rem;opacity:.1;pointer-events:none}
+.ch-num{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;flex-shrink:0;background:rgba(255,255,255,.2);color:#fff}
+.ch-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:#fff;line-height:1.1}
+.ch-tag{font-size:.78rem;color:rgba(255,255,255,.6);margin-top:.15rem}
+
+/* Chapter color themes */
+.ch-hystero .ch-hdr{background:linear-gradient(135deg,#2d1b69,#4c1d95)}
+.ch-hystero .ch-hdr::after{content:"✂"}
+.ch-hystero{border-top:4px solid #7c3aed}
+
+.ch-sein .ch-hdr{background:linear-gradient(135deg,#831843,#be185d)}
+.ch-sein .ch-hdr::after{content:"🔬"}
+.ch-sein{border-top:4px solid #ec4899}
+
+.ch-sex .ch-hdr{background:linear-gradient(135deg,#0e7490,#0891b2)}
+.ch-sex .ch-hdr::after{content:"💬"}
+.ch-sex{border-top:4px solid #22d3ee}
+
+.ch-acc .ch-hdr{background:linear-gradient(135deg,#0c4a6e,#0369a1)}
+.ch-acc .ch-hdr::after{content:"👶"}
+.ch-acc{border-top:4px solid #38bdf8}
+
+.ch-plac .ch-hdr{background:linear-gradient(135deg,#7f1d1d,#b91c1c)}
+.ch-plac .ch-hdr::after{content:"🩸"}
+.ch-plac{border-top:4px solid #f87171}
+
+.ch-hrp .ch-hdr{background:linear-gradient(135deg,#3b0764,#7e22ce)}
+.ch-hrp .ch-hdr::after{content:"⚡"}
+.ch-hrp{border-top:4px solid #a855f7}
+
+.ch-rup .ch-hdr{background:linear-gradient(135deg,#431407,#9a3412)}
+.ch-rup .ch-hdr::after{content:"⛑️"}
+.ch-rup{border-top:4px solid #fb923c}
+
+.ch-hta .ch-hdr{background:linear-gradient(135deg,#1e1b4b,#4338ca)}
+.ch-hta .ch-hdr::after{content:"💉"}
+.ch-hta{border-top:4px solid #818cf8}
+
+.ch-poly .ch-hdr{background:linear-gradient(135deg,#042f2e,#0f766e)}
+.ch-poly .ch-hdr::after{content:"💧"}
+.ch-poly{border-top:4px solid #2dd4bf}
+
+.ch-pf .ch-hdr{background:linear-gradient(135deg,#052e16,#15803d)}
+.ch-pf .ch-hdr::after{content:"🌿"}
+.ch-pf{border-top:4px solid #4ade80}
+
+/* CHAPTER BODY */
+.ch-body{padding:1.8rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.2rem}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.2rem}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.2rem}
+@media(max-width:800px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+/* INFO CARDS */
+.ic{border-radius:12px;padding:1.1rem 1.2rem;border-left:4px solid}
+.ic h4{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:.6rem;opacity:.65}
+.ic p,.ic li{font-size:.87rem;line-height:1.65}
+.ic ul{padding-left:1.1rem}
+.ic li{margin-bottom:.3rem}
+.c1{background:#faf5ff;border-color:#7c3aed}
+.c2{background:#fdf2f8;border-color:#db2777}
+.c3{background:#f0fdf4;border-color:#16a34a}
+.c4{background:#fff7ed;border-color:#d97706}
+.c5{background:#fef2f2;border-color:#dc2626}
+.c6{background:#eff6ff;border-color:#2563eb}
+.c7{background:#f0fdfa;border-color:#0d9488}
+.c8{background:#fefce8;border-color:#ca8a04}
+.c9{background:#f0f9ff;border-color:#0284c7}
+.c10{background:#fff1f2;border-color:#e11d48}
+
+/* TAGS */
+.tg{display:inline-block;padding:.18rem .55rem;border-radius:16px;font-size:.7rem;font-weight:600;margin:.15rem}
+.tg-pu{background:#ede9fe;color:#5b21b6}
+.tg-pk{background:#fce7f3;color:#9d174d}
+.tg-bl{background:#dbeafe;color:#1e40af}
+.tg-gn{background:#dcfce7;color:#166534}
+.tg-rd{background:#fee2e2;color:#991b1b}
+.tg-or{background:#ffedd5;color:#9a3412}
+.tg-tl{background:#ccfbf1;color:#115e59}
+.tg-yw{background:#fef9c3;color:#713f12}
+.tg-cy{background:#cffafe;color:#155e75}
+
+/* ALERT BOXES */
+.abox{border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem;display:flex;gap:.8rem;align-items:flex-start}
+.abox-icon{font-size:1.1rem;flex-shrink:0;margin-top:.05rem}
+.abox-body{font-size:.86rem;line-height:1.6}
+.abox-body strong{font-weight:700}
+.abox.danger{background:#fef2f2;border:1.5px solid #fca5a5}
+.abox.warn{background:#fffbeb;border:1.5px solid #fcd34d}
+.abox.info{background:#eff6ff;border:1.5px solid #93c5fd}
+.abox.success{background:#f0fdf4;border:1.5px solid #86efac}
+
+/* TABLE */
+.dtbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-bottom:1rem;border-radius:10px;overflow:hidden}
+.dtbl th{background:var(--charcoal);color:#fff;padding:.6rem .9rem;text-align:left;font-size:.72rem;font-weight:600;letter-spacing:.06em}
+.dtbl td{padding:.55rem .9rem;border-bottom:1px solid #f0ede8}
+.dtbl tr:last-child td{border-bottom:none}
+.dtbl tr:nth-child(even) td{background:#fafaf8}
+.vt{color:#16a34a;font-weight:700}
+.vf{color:#dc2626;font-weight:700}
+
+/* KEY BOX */
+.kbox{background:linear-gradient(135deg,#f8fafc,#f1f5f9);border:1px solid #e2e8f0;border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem}
+.kbox h4{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:#64748b;margin-bottom:.6rem;font-weight:700}
+
+/* ====== QCM SECTION ====== */
+.qcm-wrap{background:var(--bg);border-top:1px dashed #ddd;padding:1.8rem}
+.qcm-head{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem}
+.qbadge{background:var(--charcoal);color:#fff;padding:.2rem .65rem;border-radius:6px;font-size:.68rem;font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:.04em}
+.qq{background:#fff;border-radius:12px;padding:1.1rem 1.2rem;margin-bottom:.9rem;box-shadow:0 1px 6px rgba(0,0,0,.05);transition:box-shadow .2s}
+.qq:hover{box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.qq-txt{font-size:.87rem;font-weight:600;color:var(--charcoal);margin-bottom:.75rem;line-height:1.5}
+.qq-opts{display:flex;flex-direction:column;gap:.38rem}
+.qo{display:flex;align-items:center;gap:.65rem;padding:.48rem .85rem;border-radius:8px;border:1px solid #e8e5e0;font-size:.82rem;color:var(--charcoal);background:#fff;text-align:left;width:100%;transition:all .18s}
+.qo:hover:not(:disabled){background:#f8f5ff;border-color:#c4b5fd}
+.ql{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;flex-shrink:0;background:#f1f0ee;color:#6b6560}
+.qo.cor{background:#f0fdf4;border-color:#86efac;color:#166534}
+.qo.cor .ql{background:#16a34a;color:#fff}
+.qo.wrg{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+.qo.wrg .ql{background:#dc2626;color:#fff}
+.qo:disabled{cursor:default}
+.qans{display:none;margin-top:.6rem;padding:.6rem .85rem;background:#f0fdf4;border-radius:8px;font-size:.79rem;color:#166534;border-left:3px solid #16a34a;line-height:1.55}
+
+/* ====== EVALUATION SECTION ====== */
+.eval-sec{background:linear-gradient(160deg,#0a0f1e 0%,#0d1b2e 50%,#080d18 100%);padding:4rem 1.5rem;margin-top:1rem}
+.eval-in{max-width:1000px;margin:0 auto}
+.eval-hero{text-align:center;margin-bottom:3rem}
+.eval-hero h2{font-size:2.8rem;color:#fff;margin-bottom:.5rem}
+.eval-hero h2 span{color:var(--eval-a)}
+.eval-hero p{color:rgba(255,255,255,.45);font-size:.9rem}
+.etabs{display:flex;gap:.5rem;flex-wrap:wrap;background:rgba(255,255,255,.04);border-radius:14px;padding:.5rem;margin-bottom:2rem}
+.etab{flex:1;min-width:80px;padding:.55rem .7rem;border-radius:10px;font-size:.75rem;font-weight:600;cursor:pointer;border:none;background:none;color:rgba(255,255,255,.45);transition:all .2s;text-align:center}
+.etab.on{background:rgba(255,255,255,.1);color:#fff}
+.epanel{display:none}
+.epanel.on{display:block}
+.ec{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:1.5rem;margin-bottom:1rem}
+.ec-num{font-size:.68rem;color:var(--eval-a);font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem}
+.ec-txt{color:#fff;font-size:.9rem;font-weight:500;margin-bottom:.9rem;line-height:1.55}
+.eo-wrap{display:flex;flex-direction:column;gap:.38rem}
+.eo{display:flex;align-items:center;gap:.65rem;padding:.48rem .85rem;border-radius:8px;border:1px solid rgba(255,255,255,.09);font-size:.82rem;color:rgba(255,255,255,.75);background:rgba(255,255,255,.03);text-align:left;width:100%;transition:all .18s}
+.eo:hover:not(:disabled){background:rgba(255,255,255,.08)}
+.eo .el{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;flex-shrink:0;background:rgba(255,255,255,.1);color:rgba(255,255,255,.6)}
+.eo.cor{background:rgba(22,163,74,.18);border-color:#4ade80;color:#86efac}
+.eo.cor .el{background:#16a34a;color:#fff}
+.eo.wrg{background:rgba(220,38,38,.18);border-color:#f87171;color:#fca5a5}
+.eo.wrg .el{background:#dc2626;color:#fff}
+.eans{display:none;margin-top:.7rem;padding:.65rem 1rem;background:rgba(22,163,74,.12);border-radius:8px;font-size:.79rem;color:#86efac;border-left:3px solid #16a34a;line-height:1.55}
+.cinp{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:.6rem .9rem;color:#fff;font-family:'Outfit',sans-serif;font-size:.88rem;margin-top:.5rem;outline:none;transition:border .2s}
+.cinp:focus{border-color:rgba(245,158,11,.5)}
+.cinp::placeholder{color:rgba(255,255,255,.28)}
+.vfrow{display:flex;gap:.7rem;margin-top:.7rem}
+.vfbtn{flex:1;padding:.55rem;border-radius:8px;border:1px solid rgba(255,255,255,.14);font-weight:700;font-size:.88rem;background:rgba(255,255,255,.05);color:#fff;transition:all .2s}
+.vfbtn:hover{background:rgba(255,255,255,.1)}
+.rrow{display:grid;grid-template-columns:1fr 2.5rem 1fr;align-items:center;gap:.5rem;margin-bottom:.7rem}
+.ri{padding:.5rem .8rem;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:rgba(255,255,255,.8);font-size:.8rem;line-height:1.4}
+.rarr{text-align:center;color:var(--eval-a);font-size:1.3rem}
+.bcard{background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(234,88,12,.08));border:1px solid rgba(245,158,11,.25);border-radius:14px;padding:1.5rem;margin-bottom:1rem}
+.btitle{color:var(--eval-a);font-weight:700;margin-bottom:.7rem;font-size:.9rem}
+.bcont{color:rgba(255,255,255,.78);font-size:.86rem;line-height:1.7}
+.bcont table{width:100%;border-collapse:collapse;margin-top:.8rem;font-size:.8rem}
+.bcont th{background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);padding:.45rem .7rem;text-align:left;font-size:.72rem}
+.bcont td{padding:.45rem .7rem;border-bottom:1px solid rgba(255,255,255,.07);color:rgba(255,255,255,.7)}
+.corr-wrap{margin-top:2rem}
+.corr-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--eval-a);margin-bottom:1.2rem;font-weight:700}
+.corr-item{border-left:4px solid var(--eval-a);padding:1rem 1.2rem;margin-bottom:.9rem;background:rgba(245,158,11,.06);border-radius:0 10px 10px 0}
+.corr-q{font-weight:700;color:#fff;font-size:.88rem;margin-bottom:.4rem}
+.corr-r{font-size:.83rem;color:rgba(255,255,255,.72);line-height:1.65}
+.ck{font-family:'JetBrains Mono',monospace;font-size:.72rem;background:rgba(30,58,95,.8);color:#93c5fd;padding:.18rem .5rem;border-radius:4px;margin-right:.3rem}
+
+/* ====== RETENIR SECTION ====== */
+.ret-sec{background:linear-gradient(160deg,#1a0a00,#0a1000 50%,#00100a);padding:4rem 1.5rem}
+.ret-in{max-width:1300px;margin:0 auto}
+.ret-hero{text-align:center;margin-bottom:2.5rem}
+.ret-hero h2{font-size:2.5rem;color:var(--eval-a);font-family:'Cormorant Garamond',serif;font-weight:700}
+.ret-hero p{color:rgba(255,255,255,.4);font-size:.88rem;margin-top:.4rem}
+.ret-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem}
+.rc{border-radius:14px;padding:1.3rem;border-top:3px solid;animation:fadeUp .4s ease both}
+.rc:nth-child(1){background:#140d26;border-color:#c084fc;animation-delay:.05s}
+.rc:nth-child(2){background:#180820;border-color:#f9a8d4;animation-delay:.1s}
+.rc:nth-child(3){background:#071522;border-color:#7dd3fc;animation-delay:.15s}
+.rc:nth-child(4){background:#061a10;border-color:#6ee7b7;animation-delay:.2s}
+.rc:nth-child(5){background:#200c00;border-color:#fca5a5;animation-delay:.25s}
+.rc:nth-child(6){background:#180c00;border-color:#fcd34d;animation-delay:.3s}
+.rc:nth-child(7){background:#0a0018;border-color:#a78bfa;animation-delay:.35s}
+.rc:nth-child(8){background:#001414;border-color:#5eead4;animation-delay:.4s}
+.rc:nth-child(9){background:#150800;border-color:#fb923c;animation-delay:.45s}
+.rc:nth-child(10){background:#001408;border-color:#4ade80;animation-delay:.5s}
+.rc h3{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.9);margin-bottom:.8rem}
+.rc ul{list-style:none}
+.rc li{font-size:.81rem;color:rgba(255,255,255,.68);line-height:1.55;margin-bottom:.4rem;padding-left:1rem;position:relative}
+.rc li::before{content:"→";position:absolute;left:0;color:rgba(255,255,255,.3);font-size:.68rem;top:.1rem}
+.rc .hl{color:#fff;font-weight:600}
+
+/* FOOTER */
+footer{background:#111;color:rgba(255,255,255,.35);text-align:center;padding:2rem;font-size:.78rem}
+footer strong{color:rgba(255,255,255,.65)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.ch-body{padding:1.2rem}.qcm-wrap{padding:1.2rem}.eval-sec{padding:2rem 1rem}.hero h1{font-size:2.5rem}}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="hero-mesh"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">📚 4ème Année Médecine · UNIFA</div>
+    <h1><span class="g">Gynécologie</span><br>&amp; <span class="o">Obstétrique</span></h1>
+    <p class="hero-sub">Fiches complètes · QCM interactifs · Évaluation générale · Mémo essentiel</p>
+    <div class="hero-pills">
+      <div class="hpill"><div class="hpill-n">10</div><div class="hpill-l">Chapitres</div></div>
+      <div class="hpill"><div class="hpill-n">100+</div><div class="hpill-l">QCM</div></div>
+      <div class="hpill"><div class="hpill-n">3</div><div class="hpill-l">Gynéco</div></div>
+      <div class="hpill"><div class="hpill-n">7</div><div class="hpill-l">Obstétrique</div></div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#gyneco" class="cta cta-g">🔬 Gynécologie</a>
+      <a href="#obs" class="cta cta-o">🤱 Obstétrique</a>
+      <a href="#eval" class="cta cta-e">📝 Évaluation &amp; Retenir</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STICKY NAV ===== -->
+<nav class="snav">
+  <div class="snav-in">
+    <div class="snav-logo">GynObs 🩺</div>
+    <button class="snav-btn g" onclick="go('hystero')">Hystérectomie</button>
+    <button class="snav-btn g" onclick="go('sein')">Sein</button>
+    <button class="snav-btn g" onclick="go('sex')">Plainte Sex.</button>
+    <button class="snav-btn o" onclick="go('acc')">Accouchement</button>
+    <button class="snav-btn o" onclick="go('plac')">Placenta Prævia</button>
+    <button class="snav-btn o" onclick="go('hrp')">HRP</button>
+    <button class="snav-btn o" onclick="go('rup')">Rupture Utérine</button>
+    <button class="snav-btn o" onclick="go('hta')">HTA-Grossesse</button>
+    <button class="snav-btn o" onclick="go('poly')">Polyhydramnios</button>
+    <button class="snav-btn o" onclick="go('pf')">Plan. Familiale</button>
+    <button class="snav-btn e" onclick="go('eval')">📝 Évaluation</button>
+    <button class="snav-btn e" onclick="go('retenir')">⭐ Retenir</button>
+  </div>
+</nav>
+
+<!-- ===================== GYNECOLOGIE ===================== -->
+<div id="gyneco">
+<div class="sec-hdr">
+  <div class="sec-hdr-in">
+    <div class="sec-badge g">🔬</div>
+    <div>
+      <div class="sec-title g">GYNÉCOLOGIE</div>
+      <div class="sec-desc">3 chapitres · Pathologies de l'appareil génital féminin (hors grossesse)</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="chs">
+
+<!-- ===== CH1 : HYSTÉRECTOMIE ===== -->
+<div class="ch ch-hystero" id="hystero">
+  <div class="ch-hdr">
+    <div class="ch-num">1</div>
+    <div><div class="ch-name">Hystérectomie</div><div class="ch-tag">Ablation de l'utérus · Procédure gynécologique chirurgicale la plus courante</div></div>
+  </div>
+  <div class="ch-body">
+    <div class="g2">
+      <div class="ic c1"><h4>Définition</h4><p>Ablation chirurgicale de l'utérus, totale ou partielle. Du grec <em>hystera</em> (utérus) + <em>ektomē</em> (excision). Peut inclure le col, les ovaires et les trompes.</p></div>
+      <div class="ic c2"><h4>Types (4 à mémoriser)</h4><ul><li><b>Totale :</b> corps + col ± ovaires</li><li><b>Subtotale :</b> corps utérin, col conservé</li><li><b>Radicale (Wertheim) :</b> utérus + col + vagin sup. + paramètre + ganglions → <b>Cancer</b></li><li><b>Conservatrice :</b> ovaires + trompes préservés</li></ul></div>
+    </div>
+    <div class="g3">
+      <div class="ic c3"><h4>Voies Chirurgicales</h4><ul><li>🔪 <b>Abdominale</b> — incision Pfannenstiel</li><li>🔭 <b>Laparoscopique</b> — mini-invasive</li><li>🌀 <b>Vaginale</b> — naturelle</li></ul></div>
+      <div class="ic c4"><h4>Indications Principales</h4><ul><li>Endométriose sévère / adénomyose</li><li>Cancers gynécologiques</li><li>Hémorragie obstétricale grave</li><li>Placenta prævia percreta</li><li>Prolapsus vaginaux</li><li>Fibromes symptomatiques</li></ul></div>
+      <div class="ic c5"><h4>Complications</h4><span class="tg tg-rd">Peropératoires</span><ul><li>Hémorragie, transfusion</li><li>Blessures : <b>vessie, uretère, côlon</b></li></ul><span class="tg tg-or" style="margin-top:.4rem;display:inline-block">Postopératoires</span><ul><li><b>Phlébite / EP ←  risque n°1</b></li><li>Infection, occlusion intestinale</li><li>Prolapsus vésical/rectal (tardif)</li></ul></div>
+    </div>
+    <div class="abox warn"><div class="abox-icon">⚠️</div><div class="abox-body"><strong>>90% des hystérectomies</strong> sont réalisées pour des conditions bénignes (fibromes, endométriose). Anticoagulants préventifs <strong>OBLIGATOIRES dès J0</strong> pour prévenir TVP/EP.</div></div>
+    <div class="kbox"><h4>⭐ À retenir absolument</h4><span class="tg tg-pu">Totale = corps+col</span><span class="tg tg-pu">Subtotale = col conservé</span><span class="tg tg-rd">Radicale = Cancer (Wertheim)</span><span class="tg tg-or">Anticoagulants J0</span><span class="tg tg-bl">3 voies : abdo / laparo / vagin</span></div>
+  </div>
+  <div class="qcm-wrap">
+    <div class="qcm-head"><span class="qbadge">QCM</span> Hystérectomie — 10 questions</div>
+    <div class="qq" id="h1"><div class="qq-txt">1. L'hystérectomie subtotale (supracervicale) consiste en :</div><div class="qq-opts"><button class="qo" onclick="cq('h1','A','B')"><span class="ql">A</span>Ablation corps + col utérins</button><button class="qo" onclick="cq('h1','B','B')"><span class="ql">B</span>Ablation du corps, col laissé en place</button><button class="qo" onclick="cq('h1','C','B')"><span class="ql">C</span>Ablation utérus + vagin + paramètre</button><button class="qo" onclick="cq('h1','D','B')"><span class="ql">D</span>Ablation ovaires uniquement</button></div><div class="qans" id="a-h1">✅ B — Subtotale = supracervicale = corps enlevé, col conservé.</div></div>
+    <div class="qq" id="h2"><div class="qq-txt">2. L'hystérectomie de Wertheim est indiquée pour :</div><div class="qq-opts"><button class="qo" onclick="cq('h2','A','A')"><span class="ql">A</span>Cancer gynécologique</button><button class="qo" onclick="cq('h2','B','A')"><span class="ql">B</span>Endométriose légère</button><button class="qo" onclick="cq('h2','C','A')"><span class="ql">C</span>Contraception définitive</button><button class="qo" onclick="cq('h2','D','A')"><span class="ql">D</span>Kyste ovarien bénin</button></div><div class="qans" id="a-h2">✅ A — Wertheim (radicale) = cancer. Comprend : utérus + col + vagin sup. + paramètre + ganglions.</div></div>
+    <div class="qq" id="h3"><div class="qq-txt">3. La complication nécessitant une prophylaxie dès J0 est :</div><div class="qq-opts"><button class="qo" onclick="cq('h3','A','B')"><span class="ql">A</span>Occlusion intestinale</button><button class="qo" onclick="cq('h3','B','B')"><span class="ql">B</span>Phlébite / embolie pulmonaire</button><button class="qo" onclick="cq('h3','C','B')"><span class="ql">C</span>Infection urinaire</button><button class="qo" onclick="cq('h3','D','B')"><span class="ql">D</span>Hématome de cicatrice</button></div><div class="qans" id="a-h3">✅ B — Anticoagulant préventif systématique dès J0 contre la TVP et l'embolie pulmonaire.</div></div>
+    <div class="qq" id="h4"><div class="qq-txt">4. Quelle voie n'est PAS utilisée pour l'hystérectomie ?</div><div class="qq-opts"><button class="qo" onclick="cq('h4','A','D')"><span class="ql">A</span>Abdominale</button><button class="qo" onclick="cq('h4','B','D')"><span class="ql">B</span>Laparoscopique</button><button class="qo" onclick="cq('h4','C','D')"><span class="ql">C</span>Vaginale</button><button class="qo" onclick="cq('h4','D','D')"><span class="ql">D</span>Thoracoscopique</button></div><div class="qans" id="a-h4">✅ D — Les 3 voies sont : abdominale, laparoscopique, vaginale. Pas de voie thoracoscopique.</div></div>
+    <div class="qq" id="h5"><div class="qq-txt">5. Plus de 90% des hystérectomies sont réalisées pour :</div><div class="qq-opts"><button class="qo" onclick="cq('h5','A','C')"><span class="ql">A</span>Des cancers gynécologiques</button><button class="qo" onclick="cq('h5','B','C')"><span class="ql">B</span>Des hémorragies obstétricales</button><button class="qo" onclick="cq('h5','C','C')"><span class="ql">C</span>Des conditions bénignes (fibromes, endométriose)</button><button class="qo" onclick="cq('h5','D','C')"><span class="ql">D</span>Des prolapsus uniquement</button></div><div class="qans" id="a-h5">✅ C — >90% pour conditions bénignes.</div></div>
+    <div class="qq" id="h6"><div class="qq-txt">6. L'hystérectomie "interannexielle" ou conservatrice signifie :</div><div class="qq-opts"><button class="qo" onclick="cq('h6','A','B')"><span class="ql">A</span>Col conservé</button><button class="qo" onclick="cq('h6','B','B')"><span class="ql">B</span>Ovaires et trompes préservés</button><button class="qo" onclick="cq('h6','C','B')"><span class="ql">C</span>Utérus partiellement enlevé</button><button class="qo" onclick="cq('h6','D','B')"><span class="ql">D</span>Voie vaginale utilisée</button></div><div class="qans" id="a-h6">✅ B — Conservatrice = ovaires et trompes laissés en place.</div></div>
+    <div class="qq" id="h7"><div class="qq-txt">7. La complication tardive la plus connue de l'hystérectomie est :</div><div class="qq-opts"><button class="qo" onclick="cq('h7','A','C')"><span class="ql">A</span>Méningite</button><button class="qo" onclick="cq('h7','B','C')"><span class="ql">B</span>Infarctus du myocarde</button><button class="qo" onclick="cq('h7','C','C')"><span class="ql">C</span>Prolapsus vésical/rectal et incontinence urinaire</button><button class="qo" onclick="cq('h7','D','C')"><span class="ql">D</span>Appendicite</button></div><div class="qans" id="a-h7">✅ C — Prolapsus vésical/rectal à long terme + incontinence urinaire par affaiblissement du plancher pelvien.</div></div>
+    <div class="qq" id="h8"><div class="qq-txt">8. La structure anatomique la plus exposée lors d'une hystérectomie est :</div><div class="qq-opts"><button class="qo" onclick="cq('h8','A','D')"><span class="ql">A</span>Le foie</button><button class="qo" onclick="cq('h8','B','D')"><span class="ql">B</span>Le rein</button><button class="qo" onclick="cq('h8','C','D')"><span class="ql">C</span>La rate</button><button class="qo" onclick="cq('h8','D','D')"><span class="ql">D</span>La vessie et l'uretère</button></div><div class="qans" id="a-h8">✅ D — Organes proches exposés : vessie, uretère, côlon, intestin grêle.</div></div>
+    <div class="qq" id="h9"><div class="qq-txt">9. L'hystérectomie d'hémostase obstétricale est indiquée en cas de :</div><div class="qq-opts"><button class="qo" onclick="cq('h9','A','C')"><span class="ql">A</span>Simple désir de stérilisation</button><button class="qo" onclick="cq('h9','B','C')"><span class="ql">B</span>Toute césarienne programmée</button><button class="qo" onclick="cq('h9','C','C')"><span class="ql">C</span>Placenta percreta ou hémorragie obstétricale incontrôlable</button><button class="qo" onclick="cq('h9','D','C')"><span class="ql">D</span>Accouchement prématuré</button></div><div class="qans" id="a-h9">✅ C — Placenta percreta, accreta grave, hémorragie incontrôlable du post-partum → hystérectomie d'hémostase.</div></div>
+    <div class="qq" id="h10"><div class="qq-txt">10. L'endométriose est une indication d'hystérectomie quand elle est :</div><div class="qq-opts"><button class="qo" onclick="cq('h10','A','C')"><span class="ql">A</span>Légère, découverte fortuitement</button><button class="qo" onclick="cq('h10','B','C')"><span class="ql">B</span>Asymptomatique</button><button class="qo" onclick="cq('h10','C','C')"><span class="ql">C</span>Sévère, réfractaire, patiente sans désir de grossesse</button><button class="qo" onclick="cq('h10','D','C')"><span class="ql">D</span>Chez une adolescente</button></div><div class="qans" id="a-h10">✅ C — Endométriose sévère réfractaire + patiente ne souhaitant plus de grossesse = indication d'hystérectomie.</div></div>
+  </div>
+</div>
+
+<!-- ===== CH2 : LÉSIONS BÉNIGNES DU SEIN ===== -->
+<div class="ch ch-sein" id="sein">
+  <div class="ch-hdr">
+    <div class="ch-num">2</div>
+    <div><div class="ch-name">Lésions Bénignes du Sein</div><div class="ch-tag">Tumeurs solides &amp; kystiques · Motif fréquent de consultation gynécologique</div></div>
+  </div>
+  <div class="ch-body">
+    <div class="abox info"><div class="abox-icon">📌</div><div class="abox-body"><strong>Rappel anatomique :</strong> Sein = tissu glandulaire (15-20 lobes reliés au mamelon par les canaux galactophores) + tissu adipeux + tissu conjonctif. Soutenu par les <strong>ligaments de Cooper</strong>. Drainé par le système lymphatique axillaire.</div></div>
+    <p style="font-size:.8rem;font-weight:700;color:#831843;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.8rem">▸ Tumeurs Solides Bénignes</p>
+    <div class="g2">
+      <div class="ic c2"><h4>🌟 Fibroadénome — Le plus fréquent</h4><ul><li>Femme <b>jeune 20-30 ans</b></li><li>Nodule mobile, bien limité, indolore, élastique</li><li>Taille : <b>2-3 cm</b>, croissance lente</li><li>Peut être multiple / bilatéral</li><li>Augmente pendant la grossesse, <b>diminue à la ménopause</b></li><li><span class="tg tg-pk">Mammo :</span> opacité homogène bien limitée</li><li><span class="tg tg-tl">Écho :</span> lacune hypoéchogène sans ombre</li><li><span class="tg tg-gn">CAT :</span> cytoponction / exérèse si doute</li></ul></div>
+      <div class="ic c1"><h4>Tumeur Phyllode</h4><ul><li>Rare, <b>croissance RAPIDE</b>, peut atteindre 20-30 cm</li><li>Vers <b>45 ans</b>, nodule mou mobile</li><li><b>Grade I :</b> bénigne, 15% récidive</li><li><b>Grade II :</b> frontière</li><li><b>Grade III (Sarcome) :</b> malin → métastases <b>hématogènes pulmonaires</b></li><li><span class="tg tg-rd">Ttt :</span> exérèse large en tissu sain</li></ul></div>
+    </div>
+    <div class="g2">
+      <div class="ic c6"><h4>Papillome Intra-galactophorique</h4><ul><li>Vers <b>45-50 ans</b></li><li>Signe clé : <b>écoulement séreux ou sanglant</b> unilatéral</li><li>Parfois palpable sous l'aréole</li><li>Diagnostic : <b>galactographie</b></li><li><span class="tg tg-rd">DD principal :</span> carcinome intra-canalaire</li></ul></div>
+      <div class="ic c8"><h4>Hamartome &amp; Papillomatose</h4><ul><li><b>Hamartome :</b> "sein dans le sein", tout âge, bien limité. Exérèse souvent nécessaire.</li><li><b>Papillomatose juvénile :</b> &lt;25 ans, proche aréole, petites cavités kystiques à l'écho. Possible FDR cancer.</li></ul></div>
+    </div>
+    <p style="font-size:.8rem;font-weight:700;color:#0e7490;text-transform:uppercase;letter-spacing:.1em;margin:.8rem 0">▸ Tumeurs Kystiques</p>
+    <div class="g2">
+      <div class="ic c9"><h4>Kyste Simple</h4><ul><li>Formation liquidienne galactophorique</li><li>Ronde, bien limitée, rénitente</li><li>Souvent en <b>période prémenstruelle</b></li><li><span class="tg tg-tl">Écho :</span> lacune <b>anéchogène</b> + <b>renforcement postérieur</b> (pathognomonique)</li><li><span class="tg tg-gn">Ttt :</span> cytoponction si gêne</li></ul></div>
+      <div class="ic c4"><h4>Maladie Fibro-Kystique</h4><ul><li>Très fréquente, <b>péri-ménopause 40-50 ans</b></li><li>Terrain d'hyperœstrogénie relative</li><li>Mastodynies cycliques prémenstruelles</li><li><span class="tg tg-gn">Ttt :</span> <b>progestatifs en 2e partie du cycle</b> (anti-œstrogénique)</li><li>Disparaît à la ménopause</li></ul></div>
+    </div>
+    <div class="abox danger"><div class="abox-icon">⚠️</div><div class="abox-body"><strong>Cytostéatonécrose — Piège !</strong> Tumeur post-traumatique ou spontanée. Femme ménopausée. Clinique suspecte : masse adhérente + rétraction cutanée. Mammographie : image radio-claire cerclée <strong>"en bulle de savon"</strong>. Exérèse souvent nécessaire pour diagnostic de certitude.</div></div>
+  </div>
+  <div class="qcm-wrap">
+    <div class="qcm-head"><span class="qbadge">QCM</span> Lésions Bénignes du Sein — 10 questions</div>
+    <div class="qq" id="s1"><div class="qq-txt">1. La tumeur bénigne solide du sein la plus fréquente est :</div><div class="qq-opts"><button class="qo" onclick="cq('s1','A','B')"><span class="ql">A</span>Tumeur phyllode</button><button class="qo" onclick="cq('s1','B','B')"><span class="ql">B</span>Fibroadénome</button><button class="qo" onclick="cq('s1','C','B')"><span class="ql">C</span>Hamartome</button><button class="qo" onclick="cq('s1','D','B')"><span class="ql">D</span>Papillome intra-galactophorique</button></div><div class="qans" id="a-s1">✅ B — Fibroadénome = tumeur bénigne solide la plus fréquente, femme 20-30 ans.</div></div>
+    <div class="qq" id="s2"><div class="qq-txt">2. Le fibroadénome mammaire après la ménopause :</div><div class="qq-opts"><button class="qo" onclick="cq('s2','A','C')"><span class="ql">A</span>Augmente de volume</button><button class="qo" onclick="cq('s2','B','C')"><span class="ql">B</span>Reste stable</button><button class="qo" onclick="cq('s2','C','C')"><span class="ql">C</span>Diminue de volume</button><button class="qo" onclick="cq('s2','D','C')"><span class="ql">D</span>Se malignise systématiquement</button></div><div class="qans" id="a-s2">✅ C — Diminue à la ménopause (peut augmenter pendant la grossesse).</div></div>
+    <div class="qq" id="s3"><div class="qq-txt">3. Le signe clinique cardinal du papillome intra-galactophorique est :</div><div class="qq-opts"><button class="qo" onclick="cq('s3','A','B')"><span class="ql">A</span>Rétraction mamelonnaire</button><button class="qo" onclick="cq('s3','B','B')"><span class="ql">B</span>Écoulement séreux ou sanglant unilatéral</button><button class="qo" onclick="cq('s3','C','B')"><span class="ql">C</span>Peau d'orange</button><button class="qo" onclick="cq('s3','D','B')"><span class="ql">D</span>Masse dure adhérente</button></div><div class="qans" id="a-s3">✅ B — Écoulement séreux ou sanglant = signe clé du papillome intra-galactophorique.</div></div>
+    <div class="qq" id="s4"><div class="qq-txt">4. L'aspect échographique pathognomonique du kyste simple mammaire est :</div><div class="qq-opts"><button class="qo" onclick="cq('s4','A','D')"><span class="ql">A</span>Image hyperéchogène hétérogène</button><button class="qo" onclick="cq('s4','B','D')"><span class="ql">B</span>Ombre acoustique postérieure</button><button class="qo" onclick="cq('s4','C','D')"><span class="ql">C</span>Image floue mal délimitée</button><button class="qo" onclick="cq('s4','D','D')"><span class="ql">D</span>Lacune anéchogène avec renforcement postérieur</button></div><div class="qans" id="a-s4">✅ D — Pathognomonique : lacune anéchogène bien délimitée + renforcement postérieur des échos.</div></div>
+    <div class="qq" id="s5"><div class="qq-txt">5. La maladie fibro-kystique se traite par :</div><div class="qq-opts"><button class="qo" onclick="cq('s5','A','C')"><span class="ql">A</span>Mastectomie radicale</button><button class="qo" onclick="cq('s5','B','C')"><span class="ql">B</span>Œstrogènes en 1ère partie du cycle</button><button class="qo" onclick="cq('s5','C','C')"><span class="ql">C</span>Progestatifs en 2e partie du cycle</button><button class="qo" onclick="cq('s5','D','C')"><span class="ql">D</span>Antibiotiques prolongés</button></div><div class="qans" id="a-s5">✅ C — Progestatifs d'action anti-œstrogénique en 2e partie du cycle. Disparaît après ménopause.</div></div>
+    <div class="qq" id="s6"><div class="qq-txt">6. La tumeur phyllode de grade III (sarcome) donne des métastases par voie :</div><div class="qq-opts"><button class="qo" onclick="cq('s6','A','B')"><span class="ql">A</span>Lymphatique ganglionnaire</button><button class="qo" onclick="cq('s6','B','B')"><span class="ql">B</span>Hématogène (poumons)</button><button class="qo" onclick="cq('s6','C','B')"><span class="ql">C</span>Per-continuitatem</button><button class="qo" onclick="cq('s6','D','B')"><span class="ql">D</span>Transcœlomique</button></div><div class="qans" id="a-s6">✅ B — Sarcome phyllode = métastases par voie hématogène vers les poumons (≠ carcinome qui va vers les ganglions).</div></div>
+    <div class="qq" id="s7"><div class="qq-txt">7. L'hamartome mammaire est décrit comme :</div><div class="qq-opts"><button class="qo" onclick="cq('s7','A','B')"><span class="ql">A</span>Tumeur maligne urgente</button><button class="qo" onclick="cq('s7','B','B')"><span class="ql">B</span>"Sein dans le sein" — reproduit du tissu mammaire normal</button><button class="qo" onclick="cq('s7','C','B')"><span class="ql">C</span>Toujours bilatéral</button><button class="qo" onclick="cq('s7','D','B')"><span class="ql">D</span>Uniquement chez les jeunes femmes</button></div><div class="qans" id="a-s7">✅ B — L'hamartome est décrit comme "sein dans le sein" : lésion limitée reproduisant du tissu mammaire normal.</div></div>
+    <div class="qq" id="s8"><div class="qq-txt">8. Le principal DD du papillome intra-galactophorique est :</div><div class="qq-opts"><button class="qo" onclick="cq('s8','A','D')"><span class="ql">A</span>Fibroadénome</button><button class="qo" onclick="cq('s8','B','D')"><span class="ql">B</span>Kyste simple</button><button class="qo" onclick="cq('s8','C','D')"><span class="ql">C</span>Mastite infectieuse</button><button class="qo" onclick="cq('s8','D','D')"><span class="ql">D</span>Carcinome intra-canalaire</button></div><div class="qans" id="a-s8">✅ D — Principal DD du papillome intra-galactophorique = carcinome intra-canalaire (même présentation clinique).</div></div>
+    <div class="qq" id="s9"><div class="qq-txt">9. La cytostéatonécrose à la mammographie présente une image :</div><div class="qq-opts"><button class="qo" onclick="cq('s9','A','B')"><span class="ql">A</span>Opacité dense homogène</button><button class="qo" onclick="cq('s9','B','B')"><span class="ql">B</span>Radio-claire cerclée "en bulle de savon"</button><button class="qo" onclick="cq('s9','C','B')"><span class="ql">C</span>Calcifications diffuses</button><button class="qo" onclick="cq('s9','D','B')"><span class="ql">D</span>Masse dense irrégulière</button></div><div class="qans" id="a-s9">✅ B — Cytostéatonécrose : image radio-claire cerclée "en bulle de savon" = pathognomonique.</div></div>
+    <div class="qq" id="s10"><div class="qq-txt">10. La maladie fibro-kystique survient surtout à :</div><div class="qq-opts"><button class="qo" onclick="cq('s10','A','C')"><span class="ql">A</span>Adolescence</button><button class="qo" onclick="cq('s10','B','C')"><span class="ql">B</span>Post-partum immédiat</button><button class="qo" onclick="cq('s10','C','C')"><span class="ql">C</span>Péri-ménopause (40-50 ans) — hyperœstrogénie</button><button class="qo" onclick="cq('s10','D','C')"><span class="ql">D</span>Post-ménopause uniquement</button></div><div class="qans" id="a-s10">✅ C — Péri-ménopause 40-50 ans sur terrain d'hyperœstrogénie relative (insuffisance lutéale).</div></div>
+  </div>
+</div>
+
+<!-- ===== CH3 : PLAINTE SEXUELLE ===== -->
+<div class="ch ch-sex" id="sex">
+  <div class="ch-hdr">
+    <div class="ch-num">3</div>
+    <div><div class="ch-name">La Plainte Sexuelle</div><div class="ch-tag">Vaginisme · Dyspareunie · Frigidité — Évoquée en fin de consultation</div></div>
+  </div>
+  <div class="ch-body">
+    <div class="abox info"><div class="abox-icon">💡</div><div class="abox-body">La plainte sexuelle est rarement le motif principal de consultation. Elle est souvent évoquée <strong>en fin de consultation, de façon incidente</strong>. 3 entités : <strong>Vaginisme · Dyspareunie · Frigidité</strong>.</div></div>
+    <div class="g3">
+      <div class="ic c9"><h4>1. Vaginisme</h4><p><b>Définition :</b> Contraction musculaire involontaire, prolongée et récurrente des muscles du plancher pelvien empêchant toute pénétration vaginale.</p><p style="margin-top:.5rem"><b>Prévalence :</b> 5-10% des femmes</p><p style="margin-top:.4rem"><b>Types :</b></p><ul><li><b>Primaire :</b> dès les 1ères relations</li><li><b>Secondaire :</b> après une période normale (traumatisme)</li><li><b>Total :</b> toute pénétration impossible</li><li><b>Partiel/situationnel</b></li></ul><p style="margin-top:.4rem"><span class="tg tg-tl">Ttt :</span> dilatateurs progressifs + TCC + toxine botulique</p></div>
+      <div class="ic c2"><h4>2. Dyspareunie</h4><p><b>Définition :</b> Douleur chronique lors des rapports sexuels. Prévalence : 4-28% des femmes.</p><p style="margin-top:.5rem"><b>Types :</b></p><ul><li><b>Superficielle :</b> douleur à l'entrée vaginale</li><li><b>Profonde :</b> → signe d'<b>endométriose</b></li><li><b>Post-ménopausique :</b> carence œstrogénique</li></ul><p style="margin-top:.4rem"><span class="tg tg-rd">57%</span> des femmes ont des douleurs à la reprise sexuelle à 2-6 mois post-partum.</p></div>
+      <div class="ic c5"><h4>3. Frigidité</h4><p><b>Définition :</b> Absence de libido (anaphrodisie) + absence de plaisir (anorgasmie).</p><p style="margin-top:.5rem"><b>Types :</b></p><ul><li><b>Totale (anaphrodisie) :</b> absence désir ET plaisir</li><li><b>Partielle :</b> plaisir partiel, pas d'orgasme</li></ul><p style="margin-top:.4rem"><span class="tg tg-or">Cause dominante :</span> <b>PSYCHOLOGIQUE</b></p><p style="margin-top:.3rem"><span class="tg tg-gn">Ttt :</span> psychothérapie + TCC + sexothérapie</p></div>
+    </div>
+    <div class="g2">
+      <div class="ic c10"><h4>Causes du Vaginisme</h4><ul><li>Abus sexuel, viol, agression</li><li>Peur de tomber enceinte</li><li>Traumatisme physique ou psychique</li><li>Accouchement difficile</li><li>Infection vaginale chronique</li><li>Radiothérapie pelvienne</li><li>Hymen non élastique</li><li>Syndrome de Rokitansky (vagin court)</li></ul></div>
+      <div class="ic c3"><h4>Traitements</h4><ul><li><b>Vaginisme :</b> dilatateurs progressifs + TCC + <b>toxine botulique</b> si réfractaire</li><li><b>Dyspareunie :</b> traiter la cause organique + lubrifiants + TCC</li><li><b>Frigidité :</b> psychothérapie de couple + sexothérapie + exercices corporels + antidépresseurs si dépression</li></ul></div>
+    </div>
+    <div class="abox warn"><div class="abox-icon">🔄</div><div class="abox-body"><strong>Cercle vicieux du vaginisme :</strong> Anticipation douleur → évitement → renforcement blocage → culpabilité → aggravation. Le vaginisme peut empêcher l'<strong>examen gynécologique et le frottis de dépistage</strong>.</div></div>
+  </div>
+  <div class="qcm-wrap">
+    <div class="qcm-head"><span class="qbadge">QCM</span> La Plainte Sexuelle — 10 questions</div>
+    <div class="qq" id="p1"><div class="qq-txt">1. La plainte sexuelle est typiquement exprimée :</div><div class="qq-opts"><button class="qo" onclick="cq('p1','A','C')"><span class="ql">A</span>En début de consultation comme motif principal</button><button class="qo" onclick="cq('p1','B','C')"><span class="ql">B</span>Sur le questionnaire d'admission</button><button class="qo" onclick="cq('p1','C','C')"><span class="ql">C</span>En fin de consultation, de façon incidente</button><button class="qo" onclick="cq('p1','D','C')"><span class="ql">D</span>Jamais spontanément</button></div><div class="qans" id="a-p1">✅ C — Rarement abordée directement, souvent évoquée en fin de consultation, de façon incidente.</div></div>
+    <div class="qq" id="p2"><div class="qq-txt">2. Le vaginisme primaire survient :</div><div class="qq-opts"><button class="qo" onclick="cq('p2','A','B')"><span class="ql">A</span>Après un accouchement difficile</button><button class="qo" onclick="cq('p2','B','B')"><span class="ql">B</span>Dès les premières relations sexuelles</button><button class="qo" onclick="cq('p2','C','B')"><span class="ql">C</span>Après la ménopause</button><button class="qo" onclick="cq('p2','D','B')"><span class="ql">D</span>Après 40 ans uniquement</button></div><div class="qans" id="a-p2">✅ B — Vaginisme primaire = dès les premières tentatives de pénétration.</div></div>
+    <div class="qq" id="p3"><div class="qq-txt">3. La dyspareunie profonde oriente vers :</div><div class="qq-opts"><button class="qo" onclick="cq('p3','A','C')"><span class="ql">A</span>Vaginite candidosique</button><button class="qo" onclick="cq('p3','B','C')"><span class="ql">B</span>Vaginisme primaire</button><button class="qo" onclick="cq('p3','C','C')"><span class="ql">C</span>Endométriose</button><button class="qo" onclick="cq('p3','D','C')"><span class="ql">D</span>Hymen imperforé</button></div><div class="qans" id="a-p3">✅ C — Dyspareunie profonde = affection intra-abdominale, surtout l'endométriose.</div></div>
+    <div class="qq" id="p4"><div class="qq-txt">4. La frigidité totale (anaphrodisie) est définie par :</div><div class="qq-opts"><button class="qo" onclick="cq('p4','A','D')"><span class="ql">A</span>Absence d'orgasme uniquement</button><button class="qo" onclick="cq('p4','B','D')"><span class="ql">B</span>Douleurs lors des rapports</button><button class="qo" onclick="cq('p4','C','D')"><span class="ql">C</span>Absence de désir uniquement</button><button class="qo" onclick="cq('p4','D','D')"><span class="ql">D</span>Absence de désir ET de plaisir sexuels</button></div><div class="qans" id="a-p4">✅ D — Frigidité totale = anaphrodisie = absence de désir ET de plaisir.</div></div>
+    <div class="qq" id="p5"><div class="qq-txt">5. Le traitement local du vaginisme réfractaire est :</div><div class="qq-opts"><button class="qo" onclick="cq('p5','A','C')"><span class="ql">A</span>Cortisone locale</button><button class="qo" onclick="cq('p5','B','C')"><span class="ql">B</span>Antibiotiques vaginaux</button><button class="qo" onclick="cq('p5','C','C')"><span class="ql">C</span>Injection de toxine botulique</button><button class="qo" onclick="cq('p5','D','C')"><span class="ql">D</span>Chirurgie d'élargissement</button></div><div class="qans" id="a-p5">✅ C — Toxine botulique = relâchement musculaire, durée quelques mois.</div></div>
+    <div class="qq" id="p6"><div class="qq-txt">6. La prévalence du vaginisme est estimée à :</div><div class="qq-opts"><button class="qo" onclick="cq('p6','A','B')"><span class="ql">A</span>1-2%</button><button class="qo" onclick="cq('p6','B','B')"><span class="ql">B</span>5-10%</button><button class="qo" onclick="cq('p6','C','B')"><span class="ql">C</span>20-30%</button><button class="qo" onclick="cq('p6','D','B')"><span class="ql">D</span>40-50%</button></div><div class="qans" id="a-p6">✅ B — Prévalence du vaginisme : 5 à 10% des femmes.</div></div>
+    <div class="qq" id="p7"><div class="qq-txt">7. La cause dominante de la frigidité est :</div><div class="qq-opts"><button class="qo" onclick="cq('p7','A','C')"><span class="ql">A</span>Causes gynécologiques locales</button><button class="qo" onclick="cq('p7','B','C')"><span class="ql">B</span>Causes endocriniennes</button><button class="qo" onclick="cq('p7','C','C')"><span class="ql">C</span>Causes psychologiques (dominent de loin)</button><button class="qo" onclick="cq('p7','D','C')"><span class="ql">D</span>Causes nutritionnelles</button></div><div class="qans" id="a-p7">✅ C — Les causes psychologiques dominent largement dans la frigidité.</div></div>
+    <div class="qq" id="p8"><div class="qq-txt">8. Le vaginisme peut empêcher quel acte médical courant ?</div><div class="qq-opts"><button class="qo" onclick="cq('p8','A','C')"><span class="ql">A</span>Prise de tension artérielle</button><button class="qo" onclick="cq('p8','B','C')"><span class="ql">B</span>Mammographie</button><button class="qo" onclick="cq('p8','C','C')"><span class="ql">C</span>Frottis de dépistage</button><button class="qo" onclick="cq('p8','D','C')"><span class="ql">D</span>Prise de sang</button></div><div class="qans" id="a-p8">✅ C — Le vaginisme peut empêcher l'examen gynécologique et le frottis de dépistage.</div></div>
+    <div class="qq" id="p9"><div class="qq-txt">9. Le syndrome de Rokitansky est évoqué devant vaginisme + :</div><div class="qq-opts"><button class="qo" onclick="cq('p9','A','B')"><span class="ql">A</span>Ménorragies abondantes</button><button class="qo" onclick="cq('p9','B','B')"><span class="ql">B</span>Aménorrhée primaire (vagin court/absent)</button><button class="qo" onclick="cq('p9','C','B')"><span class="ql">C</span>Leucorrhées abondantes</button><button class="qo" onclick="cq('p9','D','B')"><span class="ql">D</span>Dysménorrhées sévères</button></div><div class="qans" id="a-p9">✅ B — Vaginisme + aménorrhée primaire = syndrome de Rokitansky (vagin trop court ou absent).</div></div>
+    <div class="qq" id="p10"><div class="qq-txt">10. La TCC pour l'anorgasmie débute par :</div><div class="qq-opts"><button class="qo" onclick="cq('p10','A','B')"><span class="ql">A</span>L'orgasme avec partenaire dès la 1ère séance</button><button class="qo" onclick="cq('p10','B','B')"><span class="ql">B</span>La recherche de l'orgasme clitoridien seule (plus accessible)</button><button class="qo" onclick="cq('p10','C','B')"><span class="ql">C</span>L'arrêt de tous les médicaments</button><button class="qo" onclick="cq('p10','D','B')"><span class="ql">D</span>L'abstinence prolongée</button></div><div class="qans" id="a-p10">✅ B — TCC : d'abord orgasme clitoridien seule, puis progressivement avec partenaire.</div></div>
+  </div>
+</div>
+
+<!-- ===================== OBSTETRIQUE ===================== -->
+<div id="obs" style="max-width:1300px;margin:0 auto;padding:3rem 1.5rem 1.5rem">
+  <div class="sec-hdr-in">
+    <div class="sec-badge o">🤱</div>
+    <div>
+      <div class="sec-title o">OBSTÉTRIQUE</div>
+      <div class="sec-desc">7 chapitres · Grossesse, accouchement &amp; complications périnatales</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CH4 : ACCOUCHEMENT NORMAL ===== -->
+<div class="ch ch-acc" id="acc">
+  <div class="ch-hdr">
+    <div class="ch-num">4</div>
+    <div><div class="ch-name">Accouchement Normal</div><div class="ch-tag">3 phases · Dilatation · Expulsion · Délivrance</div></div>
+  </div>
+  <div class="ch-body">
+    <p style="font-size:.8rem;font-weight:700;color:#0369a1;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.8rem">▸ Faux vs Vrai Travail</p>
+    <table class="dtbl" style="margin-bottom:1.2rem">
+      <tr><th>Critère</th><th>Faux Travail</th><th>Vrai Travail</th></tr>
+      <tr><td>Contractions</td><td class="vf">Irrégulières</td><td class="vt">Régulières, progressives</td></tr>
+      <tr><td>Intensité</td><td class="vf">Stable</td><td class="vt">Augmente avec le temps</td></tr>
+      <tr><td>Intervalle</td><td class="vf">Long, stable</td><td class="vt">Diminue (15 min → 2-3 min)</td></tr>
+      <tr><td>Siège douleur</td><td class="vf">Abdomino-pelvien</td><td class="vt">Dos + abdomen</td></tr>
+      <tr><td>Col utérin</td><td class="vf">Pas de modification</td><td class="vt">Effacement + dilatation</td></tr>
+      <tr><td>Analgésie</td><td class="vf">Abolit le travail</td><td class="vt">N'abolit PAS le travail</td></tr>
+    </table>
+    <p style="font-size:.8rem;font-weight:700;color:#0369a1;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.8rem">▸ Les 3 Phases du Travail</p>
+    <div class="g3">
+      <div class="ic c9"><h4>① Dilatation (la plus longue)</h4><ul><li>Début CU → col dilaté à <b>10 cm</b></li><li>Phase latence : CU irrégulières</li><li>Phase active : ≥4 cm, CU régulières</li><li><b>Primipare : 12h</b></li><li><b>Multipare : 6-7h</b></li></ul></div>
+      <div class="ic c7"><h4>② Expulsion</h4><ul><li>Col complet → naissance</li><li><b>Primipare : 1h</b></li><li><b>Multipare : 30 min</b></li><li>3 temps : Engagement → Descente+Rotation → Dégagement</li></ul></div>
+      <div class="ic c3"><h4>③ Délivrance</h4><ul><li>Naissance → expulsion placenta</li><li>Durée : <b>20-30 minutes</b></li><li>3 phases : Décollement → Expulsion → Hémostase utérine</li></ul></div>
+    </div>
+    <div class="g2">
+      <div class="ic c8"><h4>Présentations Fœtales</h4><ul><li>🏆 <b>Sommet : 95%</b> — tête fléchie (fontanelle lambdatique)</li><li><b>Bregmatique :</b> sommet mal fléchi</li><li><b>Front :</b> nez perçu au TV</li><li><b>Face :</b> menton perçu au TV, défléchie totale</li><li><b>Siège complet :</b> fœtus en tailleur</li><li><b>Siège décomplété :</b> jambes allongées</li><li><b>Transversale :</b> fœtus de travers</li></ul></div>
+      <div class="ic c4"><h4>Repères et Épisiotomie</h4><p><b>Diamètres détroit supérieur :</b></p><ul><li>PRP (promonto-rétropubien) : <b>10,5 cm</b></li><li>Transverse médian : <b>12,5 cm</b></li><li>Transverse max : <b>13,5 cm</b></li><li>Obliques : <b>12 cm</b></li></ul><p style="margin-top:.5rem"><b>Épisiotomie :</b></p><ul><li><b>Médio-latérale :</b> 45° droite, la + fréquente</li><li><b>Médiane :</b> risque sphincter anal</li></ul></div>
+    </div>
+  </div>
+  <div class="qcm-wrap">
+    <div class="qcm-head"><span class="qbadge">QCM</span> Accouchement Normal — 10 questions</div>
+    <div class="qq" id="a1"><div class="qq-txt">1. La durée de la phase de dilatation chez une primipare est :</div><div class="qq-opts"><button class="qo" onclick="cq('a1','A','B')"><span class="ql">A</span>2-3 heures</button><button class="qo" onclick="cq('a1','B','B')"><span class="ql">B</span>12 heures</button><button class="qo" onclick="cq('a1','C','B')"><span class="ql">C</span>6-7 heures</button><button class="qo" onclick="cq('a1','D','B')"><span class="ql">D</span>24 heures</button></div><div class="qans" id="a-a1">✅ B — Dilatation : 12h chez la primipare / 6-7h chez la multipare.</div></div>
+    <div class="qq" id="a2"><div class="qq-txt">2. La présentation la plus fréquente et la plus favorable est :</div><div class="qq-opts"><button class="qo" onclick="cq('a2','A','C')"><span class="ql">A</span>Siège complet</button><button class="qo" onclick="cq('a2','B','C')"><span class="ql">B</span>Présentation de la face</button><button class="qo" onclick="cq('a2','C','C')"><span class="ql">C</span>Présentation du sommet (~95%)</button><button class="qo" onclick="cq('a2','D','C')"><span class="ql">D</span>Présentation transversale</button></div><div class="qans" id="a-a2">✅ C — Sommet (céphalique fléchie) : ~95%, la plus fréquente et la plus favorable.</div></div>
+    <div class="qq" id="a3"><div class="qq-txt">3. La délivrance dure en moyenne :</div><div class="qq-opts"><button class="qo" onclick="cq('a3','A','C')"><span class="ql">A</span>1-2 minutes</button><button class="qo" onclick="cq('a3','B','C')"><span class="ql">B</span>1 heure</button><button class="qo" onclick="cq('a3','C','C')"><span class="ql">C</span>20-30 minutes</button><button class="qo" onclick="cq('a3','D','C')"><span class="ql">D</span>3-4 heures</button></div><div class="qans" id="a-a3">✅ C — Délivrance (naissance → expulsion placenta) : 20-30 minutes.</div></div>
+    <div class="qq" id="a4"><div class="qq-txt">4. Dans le vrai travail, les contractions ne sont PAS abolies par :</div><div class="qq-opts"><button class="qo" onclick="cq('a4','A','D')"><span class="ql">A</span>Le repos au lit</button><button class="qo" onclick="cq('a4','B','D')"><span class="ql">B</span>L'hydratation</button><button class="qo" onclick="cq('a4','C','D')"><span class="ql">C</span>Le bain chaud</button><button class="qo" onclick="cq('a4','D','D')"><span class="ql">D</span>L'analgésie (péridurale)</button></div><div class="qans" id="a-a4">✅ D — Dans le vrai travail, l'analgésie N'ABOLIT PAS les contractions (≠ faux travail où elles disparaissent).</div></div>
+    <div class="qq" id="a5"><div class="qq-txt">5. L'engagement correspond au franchissement de :</div><div class="qq-opts"><button class="qo" onclick="cq('a5','A','B')"><span class="ql">A</span>Détroit inférieur</button><button class="qo" onclick="cq('a5','B','B')"><span class="ql">B</span>Détroit supérieur</button><button class="qo" onclick="cq('a5','C','B')"><span class="ql">C</span>Excavation pelvienne</button><button class="qo" onclick="cq('a5','D','B')"><span class="ql">D</span>Périnée</button></div><div class="qans" id="a-a5">✅ B — Engagement = franchissement du détroit supérieur par le plus grand diamètre de la présentation.</div></div>
+    <div class="qq" id="a6"><div class="qq-txt">6. Le diamètre promonto-rétropubien (PRP) mesure :</div><div class="qq-opts"><button class="qo" onclick="cq('a6','A','C')"><span class="ql">A</span>8 cm</button><button class="qo" onclick="cq('a6','B','C')"><span class="ql">B</span>13,5 cm</button><button class="qo" onclick="cq('a6','C','C')"><span class="ql">C</span>10,5 cm</button><button class="qo" onclick="cq('a6','D','C')"><span class="ql">D</span>12 cm</button></div><div class="qans" id="a-a6">✅ C — PRP = 10,5 cm · Transverse médian = 12,5 cm · Transverse max = 13,5 cm.</div></div>
+    <div class="qq" id="a7"><div class="qq-txt">7. L'épisiotomie médio-latérale est inclinée à :</div><div class="qq-opts"><button class="qo" onclick="cq('a7','A','B')"><span class="ql">A</span>90°</button><button class="qo" onclick="cq('a7','B','B')"><span class="ql">B</span>45°</button><button class="qo" onclick="cq('a7','C','B')"><span class="ql">C</span>30°</button><button class="qo" onclick="cq('a7','D','B')"><span class="ql">D</span>60°</button></div><div class="qans" id="a-a7">✅ B — Épisiotomie médio-latérale : part de la fourchette vulvaire à 45° vers la droite.</div></div>
+    <div class="qq" id="a8"><div class="qq-txt">8. La phase active du travail commence à une dilatation cervicale de :</div><div class="qq-opts"><button class="qo" onclick="cq('a8','A','C')"><span class="ql">A</span>2 cm</button><button class="qo" onclick="cq('a8','B','C')"><span class="ql">B</span>7 cm</button><button class="qo" onclick="cq('a8','C','C')"><span class="ql">C</span>≥4 cm</button><button class="qo" onclick="cq('a8','D','C')"><span class="ql">D</span>10 cm</button></div><div class="qans" id="a-a8">✅ C — Phase active : dilatation ≥4 cm avec CU régulières.</div></div>
+    <div class="qq" id="a9"><div class="qq-txt">9. L'hémostase lors de la délivrance se fait principalement par :</div><div class="qq-opts"><button class="qo" onclick="cq('a9','A','D')"><span class="ql">A</span>Injection d'ocytocine uniquement</button><button class="qo" onclick="cq('a9','B','D')"><span class="ql">B</span>Coagulation intravasculaire</button><button class="qo" onclick="cq('a9','C','D')"><span class="ql">C</span>Compression manuelle externe</button><button class="qo" onclick="cq('a9','D','D')"><span class="ql">D</span>Rétraction utérine et obturation des vaisseaux utérins</button></div><div class="qans" id="a-a9">✅ D — Hémostase = rétraction utérine + contraction et obturation des vaisseaux utérins.</div></div>
+    <div class="qq" id="a10"><div class="qq-txt">10. Le risque spécifique de l'épisiotomie médiane par rapport à la médio-latérale est :</div><div class="qq-opts"><button class="qo" onclick="cq('a10','A','C')"><span class="ql">A</span>Hémorragie plus importante</button><button class="qo" onclick="cq('a10','B','C')"><span class="ql">B</span>Cicatrisation plus lente</button><button class="qo" onclick="cq('a10','C','C')"><span class="ql">C</span>Atteinte du sphincter anal</button><button class="qo" onclick="cq('a10','D','C')"><span class="ql">D</span>Infection plus fréquente</button></div><div class="qans" id="a-a10">✅ C — Épisiotomie médiane : risque d'atteinte du sphincter anal → d'où préférence pour la médio-latérale.</div></div>
+  </div>
+</div>
+
+<!-- ===== CH5 : PLACENTA PRAEVIA ===== -->
+<div class="ch ch-plac" id="plac">
+  <div class="ch-hdr">
+    <div class="ch-num">5</div>
+    <div><div class="ch-name">Placenta Prævia</div><div class="ch-tag">Hémorragie INDOLORE du 3e trimestre · Insertion anormale basse</div></div>
+  </div>
+  <div class="ch-body">
+    <div class="g2">
+      <div class="ic c5"><h4>Définition &amp; Tableau Typique</h4><p>Insertion anormale du placenta sur le <b>segment inférieur</b>.</p><p style="margin-top:.5rem"><b>Triade clinique :</b></p><ul><li>Métrorragies <b>sang rouge vif</b></li><li><b>INDOLORES</b> (sine materia)</li><li>Utérus <b>SOUPLE</b>, se relâche bien</li></ul><p style="margin-top:.4rem">Survient au <b>3e trimestre</b>, souvent de façon répétée.</p></div>
+      <div class="ic c8"><h4>Classification (4 types)</h4><ul><li><b>Latéral (pariétal) :</b> SI, loin de l'OI</li><li><b>Marginal :</b> bord atteint l'OI sans couvrir</li><li><b>Partiel :</b> couvre partiellement l'OI</li><li><b>Recouvrant total :</b> couvre complètement l'OI → <span class="tg tg-rd">CÉSARIENNE OBLIGATOIRE</span></li></ul></div>
+    </div>
+    <div class="g2">
+      <div class="ic c10"><h4>Facteurs de Risque</h4><ul><li>Antécédent de <b>césarienne</b> (↑ accreta)</li><li>Multiparité</li><li>Curetages multiples / chirurgie utérine</li><li>Tabagisme</li><li>Grossesse multiple</li><li>Âge maternel élevé</li></ul></div>
+      <div class="ic c9"><h4>Diagnostic &amp; PEC</h4><ul><li><b>Échographie</b> abdominale puis intra-vaginale</li><li>NE PAS faire de toucher vaginal si suspicion</li></ul><p style="margin-top:.5rem"><b>PEC :</b></p><ul><li>Hémorragie massive → <b>césarienne urgence</b></li><li>&lt;34 SA : repos + <b>corticothérapie IV</b></li><li>Rhésus− : <b>γ-globulines anti-D dans 72h</b></li></ul></div>
+    </div>
+    <div class="abox danger"><div class="abox-icon">🔴</div><div class="abox-body"><strong>Risque Placenta Accreta :</strong> Sur cicatrice de césarienne → ~10% pour 1 césarienne → <strong>&gt;60% pour &gt;4 césariennes</strong>. Peut nécessiter une hystérectomie d'hémostase.</div></div>
+    <div class="kbox"><h4>⭐ Différencier Placenta Prævia vs HRP</h4><span class="tg tg-bl">Prævia = INDOLORE + sang ROUGE + utérus SOUPLE</span><span class="tg tg-rd">HRP = DOULEUR + sang NOIR + utérus DUR</span></div>
+  </div>
+  <div class="qcm-wrap">
+    <div class="qcm-head"><span class="qbadge">QCM</span> Placenta Prævia — 10 questions</div>
+    <div class="qq" id="pp1"><div class="qq-txt">1. La caractéristique ESSENTIELLE du tableau clinique du placenta prævia est :</div><div class="qq-opts"><button class="qo" onclick="cq('pp1','A','C')"><span class="ql">A</span>Douleur abdominale intense</button><button class="qo" onclick="cq('pp1','B','C')"><span class="ql">B</span>Utérus dur comme du bois</button><button class="qo" onclick="cq('pp1','C','C')"><span class="ql">C</span>Métrorragies sang rouge vif, INDOLORES, utérus souple</button><button class="qo" onclick="cq('pp1','D','C')"><span class="ql">D</span>HTA sévère associée</button></div><div class="qans" id="a-pp1">✅ C — Triade : sang rouge vif + indolore + utérus souple.</div></div>
+    <div class="qq" id="pp2"><div class="qq-txt">2. Quel type impose ABSOLUMENT une césarienne ?</div><div class="qq-opts"><button class="qo" onclick="cq('pp2','A','D')"><span class="ql">A</span>Latéral</button><button class="qo" onclick="cq('pp2','B','D')"><span class="ql">B</span>Marginal</button><button class="qo" onclick="cq('pp2','C','D')"><span class="ql">C</span>Partiel</button><button class="qo" onclick="cq('pp2','D','D')"><span class="ql">D</span>Recouvrant total</button></div><div class="qans" id="a-pp2">✅ D — Recouvrant total = voie basse impossible = césarienne obligatoire.</div></div>
+    <div class="qq" id="pp3"><div class="qq-txt">3. En cas de placenta prævia &lt;34 SA modéré, la corticothérapie vise :</div><div class="qq-opts"><button class="qo" onclick="cq('pp3','A','C')"><span class="ql">A</span>Réduire les contractions</button><button class="qo" onclick="cq('pp3','B','C')"><span class="ql">B</span>Traiter une infection</button><button class="qo" onclick="cq('pp3','C','C')"><span class="ql">C</span>Accélérer la maturation pulmonaire fœtale</button><button class="qo" onclick="cq('pp3','D','C')"><span class="ql">D</span>Réduire le saignement</button></div><div class="qans" id="a-pp3">✅ C — Corticothérapie IV &lt;34 SA = maturation pulmonaire fœtale (prévention maladie des membranes hyalines).</div></div>
+    <div class="qq" id="pp4"><div class="qq-txt">4. Pour &gt;4 césariennes + placenta prævia, le risque d'accreta est de :</div><div class="qq-opts"><button class="qo" onclick="cq('pp4','A','C')"><span class="ql">A</span>10%</button><button class="qo" onclick="cq('pp4','B','C')"><span class="ql">B</span>30%</button><button class="qo" onclick="cq('pp4','C','C')"><span class="ql">C</span>&gt;60%</button><button class="qo" onclick="cq('pp4','D','C')"><span class="ql">D</span>100%</button></div><div class="qans" id="a-pp4">✅ C — &gt;4 césariennes + placenta prævia → risque accreta &gt;60%.</div></div>
+    <div class="qq" id="pp5"><div class="qq-txt">5. La mère Rhésus négatif doit recevoir dans les 72h :</div><div class="qq-opts"><button class="qo" onclick="cq('pp5','A','B')"><span class="ql">A</span>Antibiotiques</button><button class="qo" onclick="cq('pp5','B','B')"><span class="ql">B</span>γ-globulines anti-D</button><button class="qo" onclick="cq('pp5','C','B')"><span class="ql">C</span>Corticoïdes oraux</button><button class="qo" onclick="cq('pp5','D','B')"><span class="ql">D</span>Transfusion de plaquettes</button></div><div class="qans" id="a-pp5">✅ B — γ-globulines anti-D dans les 72h pour prévenir l'allo-immunisation Rhésus.</div></div>
+    <div class="qq" id="pp6"><div class="qq-txt">6. Le diagnostic de placenta prævia est confirmé par :</div><div class="qq-opts"><button class="qo" onclick="cq('pp6','A','C')"><span class="ql">A</span>Toucher vaginal</button><button class="qo" onclick="cq('pp6','B','C')"><span class="ql">B</span>IRM pelvienne uniquement</button><button class="qo" onclick="cq('pp6','C','C')"><span class="ql">C</span>Échographie abdominale puis intra-vaginale</button><button class="qo" onclick="cq('pp6','D','C')"><span class="ql">D</span>Doppler uniquement</button></div><div class="qans" id="a-pp6">✅ C — Échographie abdominale puis intra-vaginale (le TV est CONTRE-INDIQUÉ si suspicion).</div></div>
+    <div class="qq" id="pp7"><div class="qq-txt">7. Lequel N'EST PAS un facteur de risque du placenta prævia ?</div><div class="qq-opts"><button class="qo" onclick="cq('pp7','A','D')"><span class="ql">A</span>Tabagisme</button><button class="qo" onclick="cq('pp7','B','D')"><span class="ql">B</span>Grossesse multiple</button><button class="qo" onclick="cq('pp7','C','D')"><span class="ql">C</span>Multiparité</button><button class="qo" onclick="cq('pp7','D','D')"><span class="ql">D</span>Nulliparité</button></div><div class="qans" id="a-pp7">✅ D — La nulliparité N'EST PAS un FDR de placenta prævia.</div></div>
+    <div class="qq" id="pp8"><div class="qq-txt">8. Le principal DD du placenta prævia parmi ces hémorragies est :</div><div class="qq-opts"><button class="qo" onclick="cq('pp8','A','C')"><span class="ql">A</span>Pré-éclampsie</button><button class="qo" onclick="cq('pp8','B','C')"><span class="ql">B</span>Colique néphrétique</button><button class="qo" onclick="cq('pp8','C','C')"><span class="ql">C</span>HRP (hématome rétro-placentaire)</button><button class="qo" onclick="cq('pp8','D','C')"><span class="ql">D</span>Appendicite</button></div><div class="qans" id="a-pp8">✅ C — Principal DD hémorragique : HRP, rupture utérine, hémorragie de Benckiser.</div></div>
+    <div class="qq" id="pp9"><div class="qq-txt">9. La transfusion vise à maintenir Hb ≥ :</div><div class="qq-opts"><button class="qo" onclick="cq('pp9','A','B')"><span class="ql">A</span>7 g/dL</button><button class="qo" onclick="cq('pp9','B','B')"><span class="ql">B</span>10 g/dL</button><button class="qo" onclick="cq('pp9','C','B')"><span class="ql">C</span>15 g/dL</button><button class="qo" onclick="cq('pp9','D','B')"><span class="ql">D</span>12 g/dL</button></div><div class="qans" id="a-pp9">✅ B — Maintenir Hb ≥10 g/dL pour laisser le temps à la corticothérapie d'agir.</div></div>
+    <div class="qq" id="pp10"><div class="qq-txt">10. L'utérus lors d'un placenta prævia hémorragique est :</div><div class="qq-opts"><button class="qo" onclick="cq('pp10','A','B')"><span class="ql">A</span>Dur comme du bois (contracture)</button><button class="qo" onclick="cq('pp10','B','B')"><span class="ql">B</span>Souple, se relâche bien entre les CU</button><button class="qo" onclick="cq('pp10','C','B')"><span class="ql">C</span>En sablier avec anneau de Bandl</button><button class="qo" onclick="cq('pp10','D','B')"><span class="ql">D</span>Impossible à palper</button></div><div class="qans" id="a-pp10">✅ B — Utérus souple ≠ HRP (dur "comme du bois").</div></div>
+  </div>
+</div>
+
+<!-- ===== CH6 : HRP ===== -->
+<div class="ch ch-hrp" id="hrp">
+  <div class="ch-hdr">
+    <div class="ch-num">6</div>
+    <div><div class="ch-name">Hématome Rétro-Placentaire</div><div class="ch-tag">DPPNI · "Coup de tonnerre dans un ciel serein" · Urgence vitale</div></div>
+  </div>
+  <div class="ch-body">
+    <div class="g2">
+      <div class="ic c1"><h4>Définition &amp; Épidémio</h4><p>= DPPNI (Décollement Prématuré du Placenta Normalement Inséré). Amas de sang entre placenta et caduque.</p><ul style="margin-top:.5rem"><li>30% des hémorragies du 3e trimestre</li><li>20-35% de la mortalité périnatale</li><li>Fréquence : 0,5-1% des grossesses</li><li>Récidive : <b>10-15%</b> si 1 ATCD · <b>25-45%</b> si 2 ATCD</li></ul></div>
+      <div class="ic c10"><h4>FDR Principaux</h4><ul><li>⭐ <b>HTA gravidique / pré-éclampsie (40-50%)</b></li><li>Traumatisme abdominal</li><li>Traction sur cordon</li><li>Multiparité + âge &gt;30 ans</li><li>Tabac, cocaïne</li><li>Carence fer, folates, B12</li></ul></div>
+    </div>
+    <div class="abox danger"><div class="abox-icon">🔴</div><div class="abox-body"><strong>Tableau Clinique Typique :</strong><br>
+    • <strong>Douleur :</strong> intense, permanente, abdominale (brutale)<br>
+    • <strong>Métrorragies :</strong> peu abondantes, <strong>NOIRÂTRES, INCOAGULABLES</strong><br>
+    • <strong>Utérus :</strong> hypertonie permanente — <strong>"DUR COMME DU BOIS"</strong><br>
+    • <strong>Col :</strong> rigide, spasme, "cerclé par fil de fer"<br>
+    • <strong>BCF :</strong> souvent absents ou décélérés<br>
+    • <strong>Général :</strong> état de choc, signes de pré-éclampsie associés</div></div>
+    <div class="g2">
+      <div class="ic c8"><h4>Classification de SHER</h4><ul><li><b>Grade I :</b> discret — métrorragie minimale</li><li><b>Grade II :</b> modéré — symptomatologie complète, enfant vivant</li><li><b>Grade III A :</b> sévère — mort fœtale sans CIVD</li><li><b>Grade III B :</b> sévère — mort fœtale <b>AVEC CIVD</b></li></ul></div>
+      <div class="ic c5"><h4>Biologie Clé (CIVD)</h4><ul><li>Fibrinogène <b>&lt;1 g/L</b></li><li>Plaquettes <b>&lt;100.000/mm³</b></li><li>Albuminurie massive</li><li>Uricémie élevée</li><li>Anémie variable</li></ul><p style="margin-top:.4rem"><span class="tg tg-rd">Utérus Couvelaire :</span> extension intra-myométriale de l'hématome</p><p><span class="tg tg-rd">Syndrome de Sheehan :</span> nécrose hypophysaire post-hémorragie</p></div>
+    </div>
+  </div>
+  <div class="qcm-wrap">
+    <div class="qcm-head"><span class="qbadge">QCM</span> HRP / DPPNI — 10 questions</div>
+    <div class="qq" id="hrp1"><div class="qq-txt">1. Les métrorragies du HRP sont caractérisées par :</div><div class="qq-opts"><button class="qo" onclick="cq('hrp1','A','C')"><span class="ql">A</span>Sang rouge vif, abondant</button><button class="qo" onclick="cq('hrp1','B','C')"><span class="ql">B</span>Sang rosé peu abondant</button><button class="qo" onclick="cq('hrp1','C','C')"><span class="ql">C</span>Sang noirâtre, incoagulable, peu abondant</button><button class="qo" onclick="cq('hrp1','D','C')"><span class="ql">D</span>Toujours absentes</button></div><div class="qans" id="a-hrp1">✅ C — HRP : noirâtres, incoagulables, peu abondantes (≠ Prævia : rouge vif, abondantes).</div></div>
+    <div class="qq" id="hrp2"><div class="qq-txt">2. Le principal facteur étiologique du HRP représentant 40-50% des cas est :</div><div class="qq-opts"><button class="qo" onclick="cq('hrp2','A','B')"><span class="ql">A</span>Traumatisme abdominal</button><button class="qo" onclick="cq('hrp2','B','B')"><span class="ql">B</span>HTA gravidique / pré-éclampsie</button><button class="qo" onclick="cq('hrp2','C','B')"><span class="ql">C</span>Tabagisme</button><button class="qo" onclick="cq('hrp2','D','B')"><span class="ql">D</span>Multiparité</button></div><div class="qans" id="a-hrp2">✅ B — HTA/pré-éclampsie = principale cause (40-50%).</div></div>
+    <div class="qq" id="hrp3"><div class="qq-txt">3. Grade III B de la classification de Sher =</div><div class="qq-opts"><button class="qo" onclick="cq('hrp3','A','D')"><span class="ql">A</span>Métrorragie minimale</button><button class="qo" onclick="cq('hrp3','B','D')"><span class="ql">B</span>Enfant vivant + symptomatologie complète</button><button class="qo" onclick="cq('hrp3','C','D')"><span class="ql">C</span>Mort fœtale sans CIVD</button><button class="qo" onclick="cq('hrp3','D','D')"><span class="ql">D</span>Mort fœtale avec CIVD</button></div><div class="qans" id="a-hrp3">✅ D — Grade III B = le plus grave : mort fœtale + CIVD (fibrinogène &lt;1g/L + plaquettes &lt;100.000).</div></div>
+    <div class="qq" id="hrp4"><div class="qq-txt">4. L'utérus Couvelaire est :</div><div class="qq-opts"><button class="qo" onclick="cq('hrp4','A','C')"><span class="ql">A</span>Un utérus atone du post-partum</button><button class="qo" onclick="cq('hrp4','B','C')"><span class="ql">B</span>Un utérus bicorne</button><button class="qo" onclick="cq('hrp4','C','C')"><span class="ql">C</span>Extension intra-myométriale de l'hématome (utérus apoplectique)</button><button class="qo" onclick="cq('hrp4','D','C')"><span class="ql">D</span>Utérus post-hystérectomie subtotale</button></div><div class="qans" id="a-hrp4">✅ C — Couvelaire = utérus apoplectique = sang pénètre le myomètre.</div></div>
+    <div class="qq" id="hrp5"><div class="qq-txt">5. Le syndrome de Sheehan est une complication tardive consistant en :</div><div class="qq-opts"><button class="qo" onclick="cq('hrp5','A','C')"><span class="ql">A</span>Nécrose rénale</button><button class="qo" onclick="cq('hrp5','B','C')"><span class="ql">B</span>Embolie pulmonaire</button><button class="qo" onclick="cq('hrp5','C','C')"><span class="ql">C</span>Nécrose hypophysaire post-hémorragie massive du post-partum</button><button class="qo" onclick="cq('hrp5','D','C')"><span class="ql">D</span>Insuffisance cardiaque</button></div><div class="qans" id="a-hrp5">✅ C — Sheehan = nécrose hypophysaire par hémorragie massive → pan-hypopituitarisme.</div></div>
+    <div class="qq" id="hrp6"><div class="qq-txt">6. La CIVD dans le HRP est confirmée par fibrinogène :</div><div class="qq-opts"><button class="qo" onclick="cq('hrp6','A','B')"><span class="ql">A</span>&lt;4 g/L</button><button class="qo" onclick="cq('hrp6','B','B')"><span class="ql">B</span>&lt;1 g/L + plaquettes &lt;100.000/mm³</button><button class="qo" onclick="cq('hrp6','C','B')"><span class="ql">C</span>&lt;2 g/L seul</button><button class="qo" onclick="cq('hrp6','D','B')"><span class="ql">D</span>Normal</button></div><div class="qans" id="a-hrp6">✅ B — CIVD = fibrinogène &lt;1 g/L + plaquettes &lt;100.000/mm³.</div></div>
+    <div class="qq" id="hrp7"><div class="qq-txt">7. Le HRP représente quelle proportion des hémorragies du 3e trimestre ?</div><div class="qq-opts"><button class="qo" onclick="cq('hrp7','A','B')"><span class="ql">A</span>10%</button><button class="qo" onclick="cq('hrp7','B','B')"><span class="ql">B</span>30%</button><button class="qo" onclick="cq('hrp7','C','B')"><span class="ql">C</span>50%</button><button class="qo" onclick="cq('hrp7','D','B')"><span class="ql">D</span>70%</button></div><div class="qans" id="a-hrp7">✅ B — HRP = 30% des hémorragies du 3e trimestre, 20-35% de la mortalité périnatale.</div></div>
+    <div class="qq" id="hrp8"><div class="qq-txt">8. Dans le décollement central (HRP), les métrorragies extériorisées sont :</div><div class="qq-opts"><button class="qo" onclick="cq('hrp8','A','C')"><span class="ql">A</span>Très abondantes</button><button class="qo" onclick="cq('hrp8','B','C')"><span class="ql">B</span>De sang rouge</button><button class="qo" onclick="cq('hrp8','C','C')"><span class="ql">C</span>Absentes (hématome retenu)</button><button class="qo" onclick="cq('hrp8','D','C')"><span class="ql">D</span>Toujours présentes</button></div><div class="qans" id="a-hrp8">✅ C — Décollement central = hématome retenu entre placenta et paroi = pas de saignement extériorisé.</div></div>
+    <div class="qq" id="hrp9"><div class="qq-txt">9. Le risque de récidive du HRP après 2 antécédents est de :</div><div class="qq-opts"><button class="qo" onclick="cq('hrp9','A','C')"><span class="ql">A</span>5%</button><button class="qo" onclick="cq('hrp9','B','C')"><span class="ql">B</span>10-15%</button><button class="qo" onclick="cq('hrp9','C','C')"><span class="ql">C</span>25-45%</button><button class="qo" onclick="cq('hrp9','D','C')"><span class="ql">D</span>80%</button></div><div class="qans" id="a-hrp9">✅ C — 10-15% après 1 ATCD · 25-45% après 2 ATCD.</div></div>
+    <div class="qq" id="hrp10"><div class="qq-txt">10. La différence clé entre HRP et Placenta Prævia concernant la douleur est :</div><div class="qq-opts"><button class="qo" onclick="cq('hrp10','A','C')"><span class="ql">A</span>Prævia = douleur intense, HRP = indolore</button><button class="qo" onclick="cq('hrp10','B','C')"><span class="ql">B</span>Aucune différence</button><button class="qo" onclick="cq('hrp10','C','C')"><span class="ql">C</span>HRP = douleur intense permanente · Prævia = INDOLORE</button><button class="qo" onclick="cq('hrp10','D','C')"><span class="ql">D</span>Les deux sont toujours douloureux</button></div><div class="qans" id="a-hrp10">✅ C — Mnémotechnique : HRP = DOULEUR+NOIR+DUR · Prævia = INDOLORE+ROUGE+SOUPLE.</div></div>
+  </div>
+</div>
+
+<!-- ===== CH7 : RUPTURE UTÉRINE ===== -->
+<div class="ch ch-rup" id="rup">
+  <div class="ch-hdr">
+    <div class="ch-num">7</div>
+    <div><div class="ch-name">Rupture Utérine</div><div class="ch-tag">Urgence obstétricale · FDR principal = utérus cicatriciel</div></div>
+  </div>
+  <div class="ch-body">
+    <div class="g2">
+      <div class="ic c4"><h4>Définition &amp; FDR</h4><p>Atteinte de l'intégrité de la paroi myométrique, généralement pendant le travail.</p><p style="margin-top:.5rem"><b>FDR principaux :</b></p><ul><li>⭐ <b>Utérus cicatriciel</b> (le +important)</li><li>Multiparité, âge &gt;30 ans</li><li>Macrosomie fœtale</li><li>Présentations dystociques</li><li>Dystocies négligées</li><li>Utérotoniques intempestifs (ocytocine)</li><li>Manœuvres d'extraction</li></ul></div>
+      <div class="ic c5"><h4>Signes Cliniques</h4><ul><li>Douleur sur cicatrice (masquée par péridurale)</li><li>Saignement vaginal</li><li>Stagnation de la dilatation</li><li><b>Anneau de Bandl</b> = utérus en sablier (signe TARDIF)</li><li>Urines sanglantes = <b>plaie vésicale</b></li><li>Tachycardie maternelle</li><li>Souffrance fœtale aiguë</li><li>État de choc</li></ul></div>
+    </div>
+    <div class="g2">
+      <div class="ic c7"><h4>Formes Cliniques</h4><ul><li><b>Latente :</b> sur utérus cicatriciel, masquée</li><li><b>Retardée :</b> hémorragie importante en post-partum</li><li><b>Compliquée :</b> déchirure cervicale, vaginale, rupture vésicale</li></ul><p style="margin-top:.5rem"><b>Confirmation :</b> <span class="tg tg-rd">LAPAROTOMIE</span></p></div>
+      <div class="ic c3"><h4>Traitement</h4><ul><li>🔄 Réanimation : O₂ + remplissage + transfusion</li><li>🔪 <b>Conservateur :</b> suture utérus + vagin + vessie</li><li>✂ <b>Radical (hystérectomie) :</b> si utérus en très mauvais état</li></ul></div>
+    </div>
+    <div class="abox warn"><div class="abox-icon">⚠️</div><div class="abox-body"><strong>La péridurale peut masquer la douleur</strong> sur la cicatrice et retarder le diagnostic. Surveiller les autres signes (tachycardie, stagnation dilatation, BCF).</div></div>
+  </div>
+  <div class="qcm-wrap">
+    <div class="qcm-head"><span class="qbadge">QCM</span> Rupture Utérine — 10 questions</div>
+    <div class="qq" id="ru1"><div class="qq-txt">1. Le principal FDR de rupture utérine est :</div><div class="qq-opts"><button class="qo" onclick="cq('ru1','A','B')"><span class="ql">A</span>Nulliparité</button><button class="qo" onclick="cq('ru1','B','B')"><span class="ql">B</span>Utérus cicatriciel</button><button class="qo" onclick="cq('ru1','C','B')"><span class="ql">C</span>Grossesse gémellaire</button><button class="qo" onclick="cq('ru1','D','B')"><span class="ql">D</span>Âge &lt;20 ans</button></div><div class="qans" id="a-ru1">✅ B — Utérus cicatriciel = FDR principal de rupture utérine.</div></div>
+    <div class="qq" id="ru2"><div class="qq-txt">2. La confirmation de la rupture utérine se fait par :</div><div class="qq-opts"><button class="qo" onclick="cq('ru2','A','C')"><span class="ql">A</span>Échographie</button><button class="qo" onclick="cq('ru2','B','C')"><span class="ql">B</span>Toucher vaginal</button><button class="qo" onclick="cq('ru2','C','C')"><span class="ql">C</span>Laparotomie</button><button class="qo" onclick="cq('ru2','D','C')"><span class="ql">D</span>IRM</button></div><div class="qans" id="a-ru2">✅ C — Confirmation par laparotomie.</div></div>
+    <div class="qq" id="ru3"><div class="qq-txt">3. L'anneau de Bandl est un signe :</div><div class="qq-opts"><button class="qo" onclick="cq('ru3','A','D')"><span class="ql">A</span>Précoce de rupture</button><button class="qo" onclick="cq('ru3','B','D')"><span class="ql">B</span>De placenta prævia</button><button class="qo" onclick="cq('ru3','C','D')"><span class="ql">C</span>De pré-éclampsie</button><button class="qo" onclick="cq('ru3','D','D')"><span class="ql">D</span>TARDIF de rupture (utérus en sablier)</button></div><div class="qans" id="a-ru3">✅ D — Anneau de Bandl = utérus en sablier = signe TARDIF de rupture utérine imminente.</div></div>
+    <div class="qq" id="ru4"><div class="qq-txt">4. Les urines sanglantes lors d'une rupture utérine signifient :</div><div class="qq-opts"><button class="qo" onclick="cq('ru4','A','C')"><span class="ql">A</span>Infection urinaire</button><button class="qo" onclick="cq('ru4','B','C')"><span class="ql">B</span>CIVD</button><button class="qo" onclick="cq('ru4','C','C')"><span class="ql">C</span>Plaie vésicale associée</button><button class="qo" onclick="cq('ru4','D','C')"><span class="ql">D</span>Traumatisme rénal</button></div><div class="qans" id="a-ru4">✅ C — Urines sanglantes = plaie vésicale associée à la rupture.</div></div>
+    <div class="qq" id="ru5"><div class="qq-txt">5. Quel médicament en excès peut provoquer une rupture utérine ?</div><div class="qq-opts"><button class="qo" onclick="cq('ru5','A','D')"><span class="ql">A</span>Antibiotiques</button><button class="qo" onclick="cq('ru5','B','D')"><span class="ql">B</span>Antihypertenseurs</button><button class="qo" onclick="cq('ru5','C','D')"><span class="ql">C</span>Anticoagulants</button><button class="qo" onclick="cq('ru5','D','D')"><span class="ql">D</span>Utérotoniques (ocytocine) intempestifs</button></div><div class="qans" id="a-ru5">✅ D — Utilisation intempestive des utérotoniques = FDR iatrogène de rupture utérine.</div></div>
+    <div class="qq" id="ru6"><div class="qq-txt">6. La douleur sur la cicatrice peut être masquée par :</div><div class="qq-opts"><button class="qo" onclick="cq('ru6','A','C')"><span class="ql">A</span>Ocytocine</button><button class="qo" onclick="cq('ru6','B','C')"><span class="ql">B</span>Antihypertenseurs</button><button class="qo" onclick="cq('ru6','C','C')"><span class="ql">C</span>Péridurale (analgésie)</button><button class="qo" onclick="cq('ru6','D','C')"><span class="ql">D</span>Antibiotiques</button></div><div class="qans" id="a-ru6">✅ C — La péridurale masque la douleur sur cicatrice → risque de retard diagnostique.</div></div>
+    <div class="qq" id="ru7"><div class="qq-txt">7. La forme latente de rupture survient surtout :</div><div class="qq-opts"><button class="qo" onclick="cq('ru7','A','B')"><span class="ql">A</span>Chez la primipare</button><button class="qo" onclick="cq('ru7','B','B')"><span class="ql">B</span>Sur utérus cicatriciel</button><button class="qo" onclick="cq('ru7','C','B')"><span class="ql">C</span>Après forceps</button><button class="qo" onclick="cq('ru7','D','B')"><span class="ql">D</span>Au 1er trimestre</button></div><div class="qans" id="a-ru7">✅ B — Forme latente = surtout sur utérus cicatriciel.</div></div>
+    <div class="qq" id="ru8"><div class="qq-txt">8. L'hystérectomie dans la rupture utérine est réservée à :</div><div class="qq-opts"><button class="qo" onclick="cq('ru8','A','D')"><span class="ql">A</span>Toutes les ruptures</button><button class="qo" onclick="cq('ru8','B','D')"><span class="ql">B</span>Ruptures partielles</button><button class="qo" onclick="cq('ru8','C','D')"><span class="ql">C</span>La primipare uniquement</button><button class="qo" onclick="cq('ru8','D','D')"><span class="ql">D</span>Utérus en très mauvais état (chirurgie conservatrice impossible)</button></div><div class="qans" id="a-ru8">✅ D — Hystérectomie radicale = seulement si conservation impossible (utérus très dégradé).</div></div>
+    <div class="qq" id="ru9"><div class="qq-txt">9. La forme retardée de rupture utérine se manifeste par :</div><div class="qq-opts"><button class="qo" onclick="cq('ru9','A','B')"><span class="ql">A</span>Douleur pendant le travail</button><button class="qo" onclick="cq('ru9','B','B')"><span class="ql">B</span>Hémorragie importante en post-partum</button><button class="qo" onclick="cq('ru9','C','B')"><span class="ql">C</span>Convulsions</button><button class="qo" onclick="cq('ru9','D','B')"><span class="ql">D</span>Hyperthermie</button></div><div class="qans" id="a-ru9">✅ B — Forme retardée = hémorragie importante en post-partum.</div></div>
+    <div class="qq" id="ru10"><div class="qq-txt">10. La rupture utérine est plus grave que la déhiscence car :</div><div class="qq-opts"><button class="qo" onclick="cq('ru10','A','B')"><span class="ql">A</span>Elle survient plus tôt</button><button class="qo" onclick="cq('ru10','B','B')"><span class="ql">B</span>Elle affecte plus de couches de la paroi → hémorragie plus importante</button><button class="qo" onclick="cq('ru10','C','B')"><span class="ql">C</span>Elle ne se répare pas</button><button class="qo" onclick="cq('ru10','D','B')"><span class="ql">D</span>Elle est toujours bilatérale</button></div><div class="qans" id="a-ru10">✅ B — Rupture = toutes les couches atteintes → hémorragie plus importante que déhiscence (séreuse intacte).</div></div>
+  </div>
+</div>
+
+<!-- ===== CH8 : HTA ET GROSSESSE ===== -->
+<div class="ch ch-hta" id="hta">
+  <div class="ch-hdr">
+    <div class="ch-num">8</div>
+    <div><div class="ch-name">HTA &amp; Grossesse</div><div class="ch-tag">Pré-éclampsie · Éclampsie · Syndrome HELLP · 8% des grossesses</div></div>
+  </div>
+  <div class="ch-body">
+    <table class="dtbl">
+      <tr><th>Type</th><th>Définition</th><th>Fréquence</th></tr>
+      <tr><td><b>HTA Gestationnelle</b></td><td>TAS ≥140 ou TAD ≥90 à 2 reprises/6h · &gt;20 SA · normotendue avant</td><td>6-17% nullipares</td></tr>
+      <tr><td><b>HTA Chronique</b></td><td>TAS ≥140 ou TAD ≥90 avant 20 SA ou avant grossesse</td><td>~3% grossesses</td></tr>
+      <tr><td><b>Pré-éclampsie mod.</b></td><td>TAS ≥140/TAD ≥90 + protéinurie ≥300 mg/24h · après 20 SA</td><td>Chez normotendues</td></tr>
+      <tr><td><b>Pré-éclampsie sévère</b></td><td>TAS ≥160 ou TAD ≥110 (2x/6h) + protéinurie &gt;5g/24h + oligurie &lt;500ml/24h</td><td>Urgence</td></tr>
+    </table>
+    <div class="abox danger"><div class="abox-icon">🔴</div><div class="abox-body"><strong>Signes de Gravité de la Pré-Éclampsie :</strong><br>
+    Fonctionnels : <strong>Céphalées · Phosphènes (flashes visuels) · Acouphènes · Douleurs épigastriques "en barre"</strong><br>
+    Physiques : HTA ≥160/110 · Œdèmes brutaux · Oligurie &lt;500ml/24h · ROT vifs<br>
+    Biologiques : Protéinurie &gt;3g/24h · Uricémie &gt;360µmol/L · Thrombopénie &lt;100.000 · Cytolyse hépatique · Hémolyse → <strong>HELLP</strong></div></div>
+    <div class="g2">
+      <div class="ic c5"><h4>Complications</h4><p><b>Maternelles :</b></p><div><span class="tg tg-rd">Éclampsie</span><span class="tg tg-rd">HRP</span><span class="tg tg-rd">HELLP</span><span class="tg tg-or">IRA</span><span class="tg tg-or">Ischémie cérébrale</span></div><p style="margin-top:.5rem"><b>Fœtales :</b></p><div><span class="tg tg-rd">RCIU</span><span class="tg tg-or">Oligoamnios</span><span class="tg tg-rd">MIU</span><span class="tg tg-or">Prématurité</span></div></div>
+      <div class="ic c3"><h4>PEC &amp; Prévention</h4><ul><li>Hospitalisation centre périnatologie</li><li>Décubitus latéral gauche</li><li>Antihypertenseurs si ≥160/110</li><li>Signe gravité → <b>extraction césarienne</b></li><li><span class="tg tg-gn">Prévention :</span> <b>Aspirine 100mg/j dès 12 SA</b></li><li>Bilan vasculaire rénal 3 mois post-partum</li><li>Récidive : <b>20-25%</b></li></ul></div>
+    </div>
+    <div class="kbox"><h4>🔑 HELLP = Hemolysis + Elevated Liver enzymes + Low Platelets</h4><span class="tg tg-rd">Hémolyse</span><span class="tg tg-rd">Enzymes hépatiques ↑</span><span class="tg tg-rd">Plaquettes basses (&lt;100.000)</span></div>
+  </div>
+  <div class="qcm-wrap">
+    <div class="qcm-head"><span class="qbadge">QCM</span> HTA &amp; Grossesse — 10 questions</div>
+    <div class="qq" id="ht1"><div class="qq-txt">1. L'HTA gestationnelle est définie par TAS ≥140 et/ou TAD ≥90 à :</div><div class="qq-opts"><button class="qo" onclick="cq('ht1','A','C')"><span class="ql">A</span>1 mesure unique</button><button class="qo" onclick="cq('ht1','B','C')"><span class="ql">B</span>5 mesures sur 24h</button><button class="qo" onclick="cq('ht1','C','C')"><span class="ql">C</span>Au moins 2 reprises à 6h d'intervalle</button><button class="qo" onclick="cq('ht1','D','C')"><span class="ql">D</span>3 mesures en 30 minutes</button></div><div class="qans" id="a-ht1">✅ C — Au moins 2 reprises à 6h d'intervalle, après 20 SA, chez une normotendue.</div></div>
+    <div class="qq" id="ht2"><div class="qq-txt">2. Les phosphènes dans la pré-éclampsie correspondent à :</div><div class="qq-opts"><button class="qo" onclick="cq('ht2','A','B')"><span class="ql">A</span>Douleurs épigastriques</button><button class="qo" onclick="cq('ht2','B','B')"><span class="ql">B</span>Troubles visuels (flashes lumineux)</button><button class="qo" onclick="cq('ht2','C','B')"><span class="ql">C</span>Bourdonnements d'oreilles</button><button class="qo" onclick="cq('ht2','D','B')"><span class="ql">D</span>Troubles de conscience</button></div><div class="qans" id="a-ht2">✅ B — Phosphènes = perception de flashes lumineux = signe fonctionnel de gravité.</div></div>
+    <div class="qq" id="ht3"><div class="qq-txt">3. HELLP associe :</div><div class="qq-opts"><button class="qo" onclick="cq('ht3','A','C')"><span class="ql">A</span>HTA + leucocytose + lymphopénie</button><button class="qo" onclick="cq('ht3','B','C')"><span class="ql">B</span>Hématurie + leucocytose + protéinurie</button><button class="qo" onclick="cq('ht3','C','C')"><span class="ql">C</span>Hémolyse + élévation enzymes hépatiques + thrombopénie</button><button class="qo" onclick="cq('ht3','D','C')"><span class="ql">D</span>Hyperkaliémie + créatinine ↑ + leucopénie</button></div><div class="qans" id="a-ht3">✅ C — HELLP = Hemolysis + Elevated Liver enzymes + Low Platelets.</div></div>
+    <div class="qq" id="ht4"><div class="qq-txt">4. L'aspirine préventive contre la pré-éclampsie est débutée à :</div><div class="qq-opts"><button class="qo" onclick="cq('ht4','A','B')"><span class="ql">A</span>6 semaines</button><button class="qo" onclick="cq('ht4','B','B')"><span class="ql">B</span>12 semaines d'aménorrhée</button><button class="qo" onclick="cq('ht4','C','B')"><span class="ql">C</span>20 semaines</button><button class="qo" onclick="cq('ht4','D','B')"><span class="ql">D</span>28 semaines</button></div><div class="qans" id="a-ht4">✅ B — Aspirine 100mg/j à partir de 12 SA chez patientes à risque.</div></div>
+    <div class="qq" id="ht5"><div class="qq-txt">5. La pré-éclampsie sévère : oligurie définie par :</div><div class="qq-opts"><button class="qo" onclick="cq('ht5','A','C')"><span class="ql">A</span>&lt;1000 ml/24h</button><button class="qo" onclick="cq('ht5','B','C')"><span class="ql">B</span>&lt;800 ml/24h</button><button class="qo" onclick="cq('ht5','C','C')"><span class="ql">C</span>&lt;500 ml/24h</button><button class="qo" onclick="cq('ht5','D','C')"><span class="ql">D</span>&lt;200 ml/24h</button></div><div class="qans" id="a-ht5">✅ C — Oligurie &lt;500 ml/24h = signe de gravité de la pré-éclampsie sévère.</div></div>
+    <div class="qq" id="ht6"><div class="qq-txt">6. Le risque de récidive de la pré-éclampsie est de :</div><div class="qq-opts"><button class="qo" onclick="cq('ht6','A','B')"><span class="ql">A</span>5%</button><button class="qo" onclick="cq('ht6','B','B')"><span class="ql">B</span>20-25%</button><button class="qo" onclick="cq('ht6','C','B')"><span class="ql">C</span>50%</button><button class="qo" onclick="cq('ht6','D','B')"><span class="ql">D</span>75%</button></div><div class="qans" id="a-ht6">✅ B — Récidive : 20-25% lors d'une prochaine grossesse.</div></div>
+    <div class="qq" id="ht7"><div class="qq-txt">7. La pré-éclampsie est d'origine :</div><div class="qq-opts"><button class="qo" onclick="cq('ht7','A','C')"><span class="ql">A</span>Infectieuse</button><button class="qo" onclick="cq('ht7','B','C')"><span class="ql">B</span>Génétique exclusivement</button><button class="qo" onclick="cq('ht7','C','C')"><span class="ql">C</span>Placentaire avec dysfonction endothéliale maternelle</button><button class="qo" onclick="cq('ht7','D','C')"><span class="ql">D</span>Nutritionnelle uniquement</button></div><div class="qans" id="a-ht7">✅ C — Origine placentaire → hypoxie placentaire → dysfonction endothéliale maternelle.</div></div>
+    <div class="qq" id="ht8"><div class="qq-txt">8. Uricémie signe de gravité PE au-dessus de :</div><div class="qq-opts"><button class="qo" onclick="cq('ht8','A','C')"><span class="ql">A</span>200 µmol/L</button><button class="qo" onclick="cq('ht8','B','C')"><span class="ql">B</span>500 µmol/L</button><button class="qo" onclick="cq('ht8','C','C')"><span class="ql">C</span>360 µmol/L</button><button class="qo" onclick="cq('ht8','D','C')"><span class="ql">D</span>100 µmol/L</button></div><div class="qans" id="a-ht8">✅ C — Uricémie &gt;360 µmol/L = signe biologique de gravité de la pré-éclampsie.</div></div>
+    <div class="qq" id="ht9"><div class="qq-txt">9. En cas de signe de gravité maternel, la conduite à tenir est :</div><div class="qq-opts"><button class="qo" onclick="cq('ht9','A','C')"><span class="ql">A</span>Augmenter antihypertenseurs uniquement</button><button class="qo" onclick="cq('ht9','B','C')"><span class="ql">B</span>Attendre le terme</button><button class="qo" onclick="cq('ht9','C','C')"><span class="ql">C</span>Extraction fœtale par césarienne en urgence</button><button class="qo" onclick="cq('ht9','D','C')"><span class="ql">D</span>Transfert seul</button></div><div class="qans" id="a-ht9">✅ C — Signe de gravité maternelle → extraction fœtale par césarienne.</div></div>
+    <div class="qq" id="ht10"><div class="qq-txt">10. La protéinurie de la pré-éclampsie sévère est :</div><div class="qq-opts"><button class="qo" onclick="cq('ht10','A','B')"><span class="ql">A</span>≥300 mg/24h</button><button class="qo" onclick="cq('ht10','B','B')"><span class="ql">B</span>&gt;5 g/24h ou 3+ à 2 reprises en 4h</button><button class="qo" onclick="cq('ht10','C','B')"><span class="ql">C</span>1 g/24h</button><button class="qo" onclick="cq('ht10','D','B')"><span class="ql">D</span>Absence de protéinurie</button></div><div class="qans" id="a-ht10">✅ B — PE sévère : protéinurie &gt;5 g/24h ou 3+ à 2 reprises en 4h.</div></div>
+  </div>
+</div>
+
+<!-- ===== CH9 : POLYHYDRAMNIOS ===== -->
+<div class="ch ch-poly" id="poly">
+  <div class="ch-hdr">
+    <div class="ch-num">9</div>
+    <div><div class="ch-name">Polyhydramnios</div><div class="ch-tag">Excès de liquide amniotique · ILA &gt;25 cm · 1ère cause = diabète</div></div>
+  </div>
+  <div class="ch-body">
+    <div class="g2">
+      <div class="ic c7"><h4>Définition &amp; Mesure</h4><p>Excès de liquide amniotique :</p><ul><li><b>ILA &gt; 25 cm</b> (Index de Liquide Amniotique)</li><li>OU poche maximale &gt; 8 cm</li></ul><p style="margin-top:.5rem"><b>Seuils ILA :</b></p><ul><li>Normal : <b>8-24 cm</b></li><li>Léger : 25-30 cm</li><li>Modéré : 30-35 cm</li><li>Sévère : &gt;35 cm</li></ul><p style="margin-top:.4rem">Méthode : <b>4 cadrans</b> (somme des 4 poches maximales)</p></div>
+      <div class="ic c4"><h4>Étiologies</h4><ul><li>🍬 <b>Diabète maternel</b> (1ère cause identifiable)</li><li>Anomalies fœtales : <b>atrésie de l'œsophage</b> (défaut déglutition)</li><li>Anencéphalie</li><li>Allo-immunisation Rhésus</li><li>Grossesse gémellaire (transfusion fœto-fœtale)</li><li>❓ <b>Idiopathique : 50-60%</b></li></ul></div>
+    </div>
+    <div class="g2">
+      <div class="ic c5"><h4>Complications</h4><ul><li>Prématurité et travail prématuré</li><li>Présentations dystociques</li><li><b>Prolapsus du cordon</b> (grave)</li><li>HRP</li><li>Souffrance fœtale aiguë</li><li>Post-partum : <b>atonie utérine</b> + hémorragie</li></ul></div>
+      <div class="ic c3"><h4>PEC</h4><ul><li>Traitement de la cause (si identifiée)</li><li><b>Amnioréduction</b> si symptomatique sévère</li><li><b>Indométacine</b> : réduit diurèse fœtale (antidiurétique fœtal)</li><li>Surveillance renforcée</li><li>Idiopathique : souvent accouchement au terme</li></ul></div>
+    </div>
+    <div class="kbox"><h4>⭐ Valeurs à connaître</h4><span class="tg tg-gn">ILA normal : 8-24 cm</span><span class="tg tg-rd">Polyhydramnios : &gt;25 cm</span><span class="tg tg-cy">Oligoamnios : &lt;5 cm</span><span class="tg tg-or">Idiopathique : 50-60%</span><span class="tg tg-tl">1ère cause = diabète</span></div>
+  </div>
+  <div class="qcm-wrap">
+    <div class="qcm-head"><span class="qbadge">QCM</span> Polyhydramnios — 10 questions</div>
+    <div class="qq" id="py1"><div class="qq-txt">1. Le polyhydramnios est défini par ILA supérieur à :</div><div class="qq-opts"><button class="qo" onclick="cq('py1','A','B')"><span class="ql">A</span>15 cm</button><button class="qo" onclick="cq('py1','B','B')"><span class="ql">B</span>25 cm</button><button class="qo" onclick="cq('py1','C','B')"><span class="ql">C</span>35 cm</button><button class="qo" onclick="cq('py1','D','B')"><span class="ql">D</span>10 cm</button></div><div class="qans" id="a-py1">✅ B — Polyhydramnios : ILA &gt;25 cm OU poche maximale &gt;8 cm.</div></div>
+    <div class="qq" id="py2"><div class="qq-txt">2. La 1ère cause identifiable de polyhydramnios est :</div><div class="qq-opts"><button class="qo" onclick="cq('py2','A','C')"><span class="ql">A</span>HTA gravidique</button><button class="qo" onclick="cq('py2','B','C')"><span class="ql">B</span>Grossesse multiple</button><button class="qo" onclick="cq('py2','C','C')"><span class="ql">C</span>Diabète maternel</button><button class="qo" onclick="cq('py2','D','C')"><span class="ql">D</span>Allo-immunisation Rhésus</button></div><div class="qans" id="a-py2">✅ C — Diabète maternel = 1ère cause identifiable. 50-60% restent idiopathiques.</div></div>
+    <div class="qq" id="py3"><div class="qq-txt">3. L'atrésie de l'œsophage provoque un polyhydramnios par :</div><div class="qq-opts"><button class="qo" onclick="cq('py3','A','B')"><span class="ql">A</span>Augmentation de la diurèse fœtale</button><button class="qo" onclick="cq('py3','B','B')"><span class="ql">B</span>Défaut de déglutition du liquide amniotique</button><button class="qo" onclick="cq('py3','C','B')"><span class="ql">C</span>Augmentation de la sécrétion pulmonaire</button><button class="qo" onclick="cq('py3','D','B')"><span class="ql">D</span>Malformation rénale</button></div><div class="qans" id="a-py3">✅ B — Atrésie œsophage → fœtus ne peut pas avaler → accumulation de LA.</div></div>
+    <div class="qq" id="py4"><div class="qq-txt">4. L'ILA normal se situe entre :</div><div class="qq-opts"><button class="qo" onclick="cq('py4','A','B')"><span class="ql">A</span>5-15 cm</button><button class="qo" onclick="cq('py4','B','B')"><span class="ql">B</span>8-24 cm</button><button class="qo" onclick="cq('py4','C','B')"><span class="ql">C</span>20-40 cm</button><button class="qo" onclick="cq('py4','D','B')"><span class="ql">D</span>2-8 cm</button></div><div class="qans" id="a-py4">✅ B — Normal : 8-24 cm · &lt;5 cm = oligoamnios · &gt;25 cm = polyhydramnios.</div></div>
+    <div class="qq" id="py5"><div class="qq-txt">5. La complication grave lors de la rupture des membranes dans le polyhydramnios est :</div><div class="qq-opts"><button class="qo" onclick="cq('py5','A','D')"><span class="ql">A</span>Déchirure sphincter anal</button><button class="qo" onclick="cq('py5','B','D')"><span class="ql">B</span>Rupture utérine</button><button class="qo" onclick="cq('py5','C','D')"><span class="ql">C</span>Pré-éclampsie sévère</button><button class="qo" onclick="cq('py5','D','D')"><span class="ql">D</span>Prolapsus du cordon</button></div><div class="qans" id="a-py5">✅ D — Prolapsus du cordon = urgence obstétricale lors de la rupture des membranes dans le polyhydramnios.</div></div>
+    <div class="qq" id="py6"><div class="qq-txt">6. L'indométacine agit sur le polyhydramnios en :</div><div class="qq-opts"><button class="qo" onclick="cq('py6','A','C')"><span class="ql">A</span>Augmentant la production de LA</button><button class="qo" onclick="cq('py6','B','C')"><span class="ql">B</span>Stimulant la déglutition fœtale</button><button class="qo" onclick="cq('py6','C','C')"><span class="ql">C</span>Réduisant la diurèse fœtale (antidiurétique fœtal)</button><button class="qo" onclick="cq('py6','D','C')"><span class="ql">D</span>Améliorant la fonction rénale maternelle</button></div><div class="qans" id="a-py6">✅ C — Indométacine (AINS) = réduit la diurèse fœtale → diminue le volume de LA.</div></div>
+    <div class="qq" id="py7"><div class="qq-txt">7. La méthode échographique de mesure de l'ILA utilise :</div><div class="qq-opts"><button class="qo" onclick="cq('py7','A','B')"><span class="ql">A</span>2 cadrans</button><button class="qo" onclick="cq('py7','B','B')"><span class="ql">B</span>4 cadrans (somme des 4 poches maximales)</button><button class="qo" onclick="cq('py7','C','B')"><span class="ql">C</span>1 mesure centrale</button><button class="qo" onclick="cq('py7','D','B')"><span class="ql">D</span>6 cadrans</button></div><div class="qans" id="a-py7">✅ B — ILA = somme des 4 poches verticales maximales (une par quadrant utérin).</div></div>
+    <div class="qq" id="py8"><div class="qq-txt">8. Quelle proportion des polyhydramnios reste idiopathique ?</div><div class="qq-opts"><button class="qo" onclick="cq('py8','A','B')"><span class="ql">A</span>10-20%</button><button class="qo" onclick="cq('py8','B','B')"><span class="ql">B</span>50-60%</button><button class="qo" onclick="cq('py8','C','B')"><span class="ql">C</span>80-90%</button><button class="qo" onclick="cq('py8','D','B')"><span class="ql">D</span>100%</button></div><div class="qans" id="a-py8">✅ B — 50-60% des polyhydramnios restent idiopathiques.</div></div>
+    <div class="qq" id="py9"><div class="qq-txt">9. La complication maternelle du post-partum liée au polyhydramnios est :</div><div class="qq-opts"><button class="qo" onclick="cq('py9','A','C')"><span class="ql">A</span>Hypotension systolique</button><button class="qo" onclick="cq('py9','B','C')"><span class="ql">B</span>Hyperglycémie</button><button class="qo" onclick="cq('py9','C','C')"><span class="ql">C</span>Atonie utérine et hémorragie du post-partum</button><button class="qo" onclick="cq('py9','D','C')"><span class="ql">D</span>Hypercalcémie</button></div><div class="qans" id="a-py9">✅ C — Utérus hyperdistendu → atonie utérine post-partum → hémorragie.</div></div>
+    <div class="qq" id="py10"><div class="qq-txt">10. L'amnioréduction est indiquée en cas de polyhydramnios :</div><div class="qq-opts"><button class="qo" onclick="cq('py10','A','B')"><span class="ql">A</span>Léger (ILA 25-30 cm)</button><button class="qo" onclick="cq('py10','B','B')"><span class="ql">B</span>Symptomatique sévère (dyspnée, douleur)</button><button class="qo" onclick="cq('py10','C','B')"><span class="ql">C</span>Idiopathique uniquement</button><button class="qo" onclick="cq('py10','D','B')"><span class="ql">D</span>Systématiquement si ILA &gt;25 cm</button></div><div class="qans" id="a-py10">✅ B — Amnioréduction (ponction évacuatrice) = polyhydramnios symptomatique sévère.</div></div>
+  </div>
+</div>
+
+<!-- ===== CH10 : PLANIFICATION FAMILIALE ===== -->
+<div class="ch ch-pf" id="pf">
+  <div class="ch-hdr">
+    <div class="ch-num">10</div>
+    <div><div class="ch-name">Planification Familiale</div><div class="ch-tag">Naturelle · Barrière · Hormonale · DIU · Chirurgicale · Urgence</div></div>
+  </div>
+  <div class="ch-body">
+    <div class="g2">
+      <div class="ic c3"><h4>Méthodes Naturelles</h4><ul><li><b>MAMA :</b> allaitement exclusif 6-10 tétées/j + aménorrhée. Mécanisme : succion → ↓GnRH → ↓LH/FSH → anovulation. Taux échec : <b>0,9-1,2%</b></li><li><b>Calendrier (Ogino) :</b> Cycle court - 18 = 1er jour fécond · Cycle long - 11 = dernier jour fécond</li><li><b>Température basale :</b> Phase inféconde = soir du 3e jour consécutif au-dessus de la ligne couverture</li><li><b>Glaire cervicale (Billings)</b></li><li><b>Coït interrompu :</b> taux échec 6-7%</li></ul></div>
+      <div class="ic c9"><h4>Méthodes Barrières</h4><ul><li><b>Préservatif masculin :</b> <span class="tg tg-gn">double protection IST+contraception</span></li><li><b>Préservatif féminin :</b> taux échec 2,6%/6 mois. Réduit VIH de 90% si parfait.</li><li><b>Diaphragme :</b> capuchon latex couvrant le col. CI si prolapsus/cystocèle.</li><li><b>Spermicides (nonoxynol-9) :</b> désagrège membrane cellulaire des spermatozoïdes</li></ul></div>
+    </div>
+    <div class="g2">
+      <div class="ic c1"><h4>Méthodes Hormonales (COC)</h4><p><b>Mécanisme :</b> Rétrocontrôle négatif → ↓FSH/LH → pas d'ovulation + coagulation glaire + arrêt croissance endomètre</p><p style="margin-top:.4rem"><b>Effets secondaires :</b> HTA, nausées, aménorrhée, acné, dépression, ictère</p><p style="margin-top:.4rem"><b>Contre-indications :</b> Grossesse · Allaitement &lt;6 sem. · Cancer sein · Cardiopathie ischémique · Anti-TB/antiépileptiques</p></div>
+      <div class="ic c8"><h4>DIU &amp; Stérilisation</h4><p><b>DIU non hormonal (cuivre) :</b></p><ul><li>Durée : <b>5 ans</b> · Retour fécondité immédiat</li><li>CI : grossesse, saignements inexpliqués</li></ul><p style="margin-top:.5rem"><b>Ligature trompes :</b> irréversible. Dans les <b>48h OU 6 semaines</b> post-partum. <span class="tg tg-rd">CI entre 7-42j</span></p><p style="margin-top:.4rem"><b>Vasectomie :</b> spermogramme à 3 mois ou 20 éjaculations</p></div>
+    </div>
+    <div class="abox warn"><div class="abox-icon">⚡</div><div class="abox-body"><strong>Contraception d'urgence :</strong><br>
+    • COC dans les <strong>72h</strong> : 4 cp (30-35µg) puis 4 cp à 12h<br>
+    • <strong>Lévonorgestrel (Postinor) dans les 48h</strong> : 750µg × 2 à 12h d'intervalle</div></div>
+  </div>
+  <div class="qcm-wrap">
+    <div class="qcm-head"><span class="qbadge">QCM</span> Planification Familiale — 10 questions</div>
+    <div class="qq" id="pf1"><div class="qq-txt">1. La MAMA est efficace si l'allaitement est :</div><div class="qq-opts"><button class="qo" onclick="cq('pf1','A','C')"><span class="ql">A</span>Partiel (biberon complémentaire)</button><button class="qo" onclick="cq('pf1','B','C')"><span class="ql">B</span>Nocturne uniquement</button><button class="qo" onclick="cq('pf1','C','C')"><span class="ql">C</span>Exclusif, 6-10 tétées/j, patiente en aménorrhée, &lt;6 mois</button><button class="qo" onclick="cq('pf1','D','C')"><span class="ql">D</span>Alterné avec le biberon la nuit</button></div><div class="qans" id="a-pf1">✅ C — MAMA : allaitement EXCLUSIF + 6-10 tétées/j + aménorrhée + &lt;6 mois post-partum. Taux échec : 0,9-1,2%.</div></div>
+    <div class="qq" id="pf2"><div class="qq-txt">2. Dans la méthode Ogino, cycle le plus long - 11 =</div><div class="qq-opts"><button class="qo" onclick="cq('pf2','A','C')"><span class="ql">A</span>1er jour fécond</button><button class="qo" onclick="cq('pf2','B','C')"><span class="ql">B</span>Ovulation</button><button class="qo" onclick="cq('pf2','C','C')"><span class="ql">C</span>Dernier jour fécond</button><button class="qo" onclick="cq('pf2','D','C')"><span class="ql">D</span>Début des règles</button></div><div class="qans" id="a-pf2">✅ C — Cycle long - 11 = dernier jour fécond · Cycle court - 18 = 1er jour fécond.</div></div>
+    <div class="qq" id="pf3"><div class="qq-txt">3. Le mécanisme principal des COC est :</div><div class="qq-opts"><button class="qo" onclick="cq('pf3','A','B')"><span class="ql">A</span>Destruction des spermatozoïdes</button><button class="qo" onclick="cq('pf3','B','B')"><span class="ql">B</span>Inhibition de l'ovulation par rétrocontrôle négatif FSH/LH</button><button class="qo" onclick="cq('pf3','C','B')"><span class="ql">C</span>Destruction de l'endomètre</button><button class="qo" onclick="cq('pf3','D','B')"><span class="ql">D</span>Occlusion tubaire chimique</button></div><div class="qans" id="a-pf3">✅ B — COC : rétrocontrôle négatif → ↓FSH/LH → pas d'ovulation. + coagulation glaire + arrêt endomètre.</div></div>
+    <div class="qq" id="pf4"><div class="qq-txt">4. La durée d'efficacité du DIU cuivre est de :</div><div class="qq-opts"><button class="qo" onclick="cq('pf4','A','B')"><span class="ql">A</span>1 an</button><button class="qo" onclick="cq('pf4','B','B')"><span class="ql">B</span>5 ans</button><button class="qo" onclick="cq('pf4','C','B')"><span class="ql">C</span>10 ans</button><button class="qo" onclick="cq('pf4','D','B')"><span class="ql">D</span>Indéfinie</button></div><div class="qans" id="a-pf4">✅ B — DIU cuivre : 5 ans. Retour immédiat à la fécondité après retrait.</div></div>
+    <div class="qq" id="pf5"><div class="qq-txt">5. Le lévonorgestrel (Postinor) doit être pris dans les :</div><div class="qq-opts"><button class="qo" onclick="cq('pf5','A','C')"><span class="ql">A</span>24h</button><button class="qo" onclick="cq('pf5','B','C')"><span class="ql">B</span>72h</button><button class="qo" onclick="cq('pf5','C','C')"><span class="ql">C</span>48h</button><button class="qo" onclick="cq('pf5','D','C')"><span class="ql">D</span>7 jours</button></div><div class="qans" id="a-pf5">✅ C — Postinor : dans les 48h. COC urgence : dans les 72h.</div></div>
+    <div class="qq" id="pf6"><div class="qq-txt">6. La ligature des trompes est CONTRE-INDIQUÉE entre :</div><div class="qq-opts"><button class="qo" onclick="cq('pf6','A','C')"><span class="ql">A</span>0-48h post-partum</button><button class="qo" onclick="cq('pf6','B','C')"><span class="ql">B</span>Après 6 semaines</button><button class="qo" onclick="cq('pf6','C','C')"><span class="ql">C</span>7 et 42 jours post-partum</button><button class="qo" onclick="cq('pf6','D','C')"><span class="ql">D</span>Au moment de l'accouchement</button></div><div class="qans" id="a-pf6">✅ C — CI entre 7 et 42 jours post-partum. Possible dans les 48h OU après 6 semaines.</div></div>
+    <div class="qq" id="pf7"><div class="qq-txt">7. Le mécanisme de la MAMA repose sur :</div><div class="qq-opts"><button class="qo" onclick="cq('pf7','A','C')"><span class="ql">A</span>↑ Progestérone</button><button class="qo" onclick="cq('pf7','B','C')"><span class="ql">B</span>Compression cervicale physique</button><button class="qo" onclick="cq('pf7','C','C')"><span class="ql">C</span>Succion → ↓GnRH → ↓LH/FSH → anovulation</button><button class="qo" onclick="cq('pf7','D','C')"><span class="ql">D</span>Prolactine bloquant la nidation</button></div><div class="qans" id="a-pf7">✅ C — Succion → inhibe GnRH → ↓LH et FSH → aménorrhée + anovulation.</div></div>
+    <div class="qq" id="pf8"><div class="qq-txt">8. Le principal avantage du préservatif masculin est :</div><div class="qq-opts"><button class="qo" onclick="cq('pf8','A','C')"><span class="ql">A</span>100% d'efficacité</button><button class="qo" onclick="cq('pf8','B','C')"><span class="ql">B</span>Effet hormonal bénéfique</button><button class="qo" onclick="cq('pf8','C','C')"><span class="ql">C</span>Double protection : contraception + IST/VIH</button><button class="qo" onclick="cq('pf8','D','C')"><span class="ql">D</span>Retour différé à la fertilité</button></div><div class="qans" id="a-pf8">✅ C — Double avantage unique : contraception + protection contre les IST.</div></div>
+    <div class="qq" id="pf9"><div class="qq-txt">9. Après vasectomie, les rapports non protégés sont sûrs après :</div><div class="qq-opts"><button class="qo" onclick="cq('pf9','A','C')"><span class="ql">A</span>Immédiatement</button><button class="qo" onclick="cq('pf9','B','C')"><span class="ql">B</span>6 semaines</button><button class="qo" onclick="cq('pf9','C','C')"><span class="ql">C</span>3 mois ou 20 éjaculations (spermogramme négatif)</button><button class="qo" onclick="cq('pf9','D','C')"><span class="ql">D</span>1 an</button></div><div class="qans" id="a-pf9">✅ C — Vasectomie : préservatifs pendant 3 mois ou 20 éjaculations → puis spermogramme à 3 mois.</div></div>
+    <div class="qq" id="pf10"><div class="qq-txt">10. Le taux d'échec du coït interrompu est de :</div><div class="qq-opts"><button class="qo" onclick="cq('pf10','A','B')"><span class="ql">A</span>1-2%</button><button class="qo" onclick="cq('pf10','B','B')"><span class="ql">B</span>6-7%</button><button class="qo" onclick="cq('pf10','C','B')"><span class="ql">C</span>20-25%</button><button class="qo" onclick="cq('pf10','D','B')"><span class="ql">D</span>0%</button></div><div class="qans" id="a-pf10">✅ B — Coït interrompu : taux d'échec 6-7 pour 100 femmes/année.</div></div>
+  </div>
+</div>
+
+</div><!-- end chapters-grid -->
+
+<!-- ===================== EVALUATION GENERALE ===================== -->
+<div id="eval">
+<section class="eval-sec">
+  <div class="eval-in">
+    <div class="eval-hero">
+      <h2>Évaluation <span>Générale</span></h2>
+      <p>25 QCM · 10 À Compléter · 5 Relier · 5 Vrai/Faux · 2 Bonus · Correction 7 questions clés</p>
+    </div>
+    <div class="etabs">
+      <button class="etab on" onclick="etab(this,'ep1')">📝 25 QCM</button>
+      <button class="etab" onclick="etab(this,'ep2')">✏️ Compléter</button>
+      <button class="etab" onclick="etab(this,'ep3')">🔗 Relier</button>
+      <button class="etab" onclick="etab(this,'ep4')">⚖️ Vrai/Faux</button>
+      <button class="etab" onclick="etab(this,'ep5')">⭐ Bonus</button>
+      <button class="etab" onclick="etab(this,'ep6')">✅ Correction</button>
+    </div>
+
+    <!-- QCM 25 -->
+    <div class="epanel on" id="ep1">
+      <div class="ec"><div class="ec-num">Q1</div><div class="ec-txt">Quelle procédure gynécologique est la plus couramment réalisée ?</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','B')"><span class="el">A</span>Ovariectomie</button><button class="eo" onclick="eq(this,'B','B')"><span class="el">B</span>Hystérectomie</button><button class="eo" onclick="eq(this,'C','B')"><span class="el">C</span>Myomectomie</button><button class="eo" onclick="eq(this,'D','B')"><span class="el">D</span>Colposcopie</button></div><div class="eans">✅ B — L'hystérectomie est la procédure gynécologique chirurgicale la plus courante (&gt;600 000/an aux USA).</div></div>
+      <div class="ec"><div class="ec-num">Q2</div><div class="ec-txt">Le tableau classique du HRP vs Placenta Prævia : lequel est VRAI ?</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','C')"><span class="el">A</span>HRP = rouge vif, indolore · Prævia = noirâtre, douloureux</button><button class="eo" onclick="eq(this,'B','C')"><span class="el">B</span>Les deux sont indolores</button><button class="eo" onclick="eq(this,'C','C')"><span class="el">C</span>HRP = douleur + noirâtre + utérus dur · Prævia = indolore + rouge + utérus souple</button><button class="eo" onclick="eq(this,'D','C')"><span class="el">D</span>Pas de différence clinique</button></div><div class="eans">✅ C — Mnémotechnique clé : HRP=DOULEUR+NOIR+DUR · Prævia=INDOLORE+ROUGE+SOUPLE.</div></div>
+      <div class="ec"><div class="ec-num">Q3</div><div class="ec-txt">HELLP associe :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','C')"><span class="el">A</span>HTA + Leucocytose + Lymphopénie</button><button class="eo" onclick="eq(this,'B','C')"><span class="el">B</span>Hématurie + Protéinurie + Leucocytose</button><button class="eo" onclick="eq(this,'C','C')"><span class="el">C</span>Hémolyse + Élévation enzymes hépatiques + Thrombopénie</button><button class="eo" onclick="eq(this,'D','C')"><span class="el">D</span>Hyperkaliémie + Créatinine ↑ + Leucopénie</button></div><div class="eans">✅ C — HELLP = Hemolysis + Elevated Liver enzymes + Low Platelets.</div></div>
+      <div class="ec"><div class="ec-num">Q4</div><div class="ec-txt">La présentation du sommet représente approximativement :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','C')"><span class="el">A</span>50%</button><button class="eo" onclick="eq(this,'B','C')"><span class="el">B</span>75%</button><button class="eo" onclick="eq(this,'C','C')"><span class="el">C</span>95%</button><button class="eo" onclick="eq(this,'D','C')"><span class="el">D</span>30%</button></div><div class="eans">✅ C — Présentation du sommet = ~95% des accouchements, la plus fréquente et favorable.</div></div>
+      <div class="ec"><div class="ec-num">Q5</div><div class="ec-txt">La ligature des trompes est CONTRE-INDIQUÉE :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','C')"><span class="el">A</span>Dans les 48h post-partum</button><button class="eo" onclick="eq(this,'B','C')"><span class="el">B</span>Après 6 semaines post-partum</button><button class="eo" onclick="eq(this,'C','C')"><span class="el">C</span>Entre 7 et 42 jours post-partum</button><button class="eo" onclick="eq(this,'D','C')"><span class="el">D</span>Pendant la grossesse</button></div><div class="eans">✅ C — CI entre 7 et 42 jours. Possible dans les 48h OU après 6 semaines.</div></div>
+      <div class="ec"><div class="ec-num">Q6</div><div class="ec-txt">Le grade III B de Sher dans le HRP correspond à :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','D')"><span class="el">A</span>Métrorragie minimale</button><button class="eo" onclick="eq(this,'B','D')"><span class="el">B</span>Symptomatologie complète, enfant vivant</button><button class="eo" onclick="eq(this,'C','D')"><span class="el">C</span>Mort fœtale sans CIVD</button><button class="eo" onclick="eq(this,'D','D')"><span class="el">D</span>Mort fœtale avec CIVD</button></div><div class="eans">✅ D — Grade III B = mort fœtale + CIVD = le plus grave.</div></div>
+      <div class="ec"><div class="ec-num">Q7</div><div class="ec-txt">L'aspirine 100mg préventive contre la pré-éclampsie est débutée à :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','B')"><span class="el">A</span>8 SA</button><button class="eo" onclick="eq(this,'B','B')"><span class="el">B</span>12 SA</button><button class="eo" onclick="eq(this,'C','B')"><span class="el">C</span>20 SA</button><button class="eo" onclick="eq(this,'D','B')"><span class="el">D</span>28 SA</button></div><div class="eans">✅ B — 100mg/j d'aspirine à partir de 12 SA chez les femmes à risque.</div></div>
+      <div class="ec"><div class="ec-num">Q8</div><div class="ec-txt">Le fibroadénome mammaire DIMINUE de volume :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','C')"><span class="el">A</span>Pendant la grossesse</button><button class="eo" onclick="eq(this,'B','C')"><span class="el">B</span>En période prémenstruelle</button><button class="eo" onclick="eq(this,'C','C')"><span class="el">C</span>Après la ménopause</button><button class="eo" onclick="eq(this,'D','C')"><span class="el">D</span>Après l'allaitement</button></div><div class="eans">✅ C — Diminue après ménopause · Peut augmenter pendant la grossesse.</div></div>
+      <div class="ec"><div class="ec-num">Q9</div><div class="ec-txt">L'anneau de Bandl est :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','B')"><span class="el">A</span>Un signe précoce de placenta prævia</button><button class="eo" onclick="eq(this,'B','B')"><span class="el">B</span>Un signe TARDIF de rupture utérine (utérus en sablier)</button><button class="eo" onclick="eq(this,'C','B')"><span class="el">C</span>Un signe de pré-éclampsie sévère</button><button class="eo" onclick="eq(this,'D','B')"><span class="el">D</span>Une complication du DIU</button></div><div class="eans">✅ B — Anneau de Bandl = utérus en sablier = signe TARDIF de rupture utérine.</div></div>
+      <div class="ec"><div class="ec-num">Q10</div><div class="ec-txt">La CIVD dans le HRP est confirmée par fibrinogène :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','B')"><span class="el">A</span>&lt;4 g/L</button><button class="eo" onclick="eq(this,'B','B')"><span class="el">B</span>&lt;1 g/L + plaquettes &lt;100.000/mm³</button><button class="eo" onclick="eq(this,'C','B')"><span class="el">C</span>&lt;2 g/L seul</button><button class="eo" onclick="eq(this,'D','B')"><span class="el">D</span>Normal</button></div><div class="eans">✅ B — CIVD = fibrinogène &lt;1 g/L + plaquettes &lt;100.000/mm³.</div></div>
+      <div class="ec"><div class="ec-num">Q11</div><div class="ec-txt">Le polyhydramnios : ILA normal se situe entre :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','B')"><span class="el">A</span>5-15 cm</button><button class="eo" onclick="eq(this,'B','B')"><span class="el">B</span>8-24 cm</button><button class="eo" onclick="eq(this,'C','B')"><span class="el">C</span>20-40 cm</button><button class="eo" onclick="eq(this,'D','B')"><span class="el">D</span>2-8 cm</button></div><div class="eans">✅ B — ILA normal : 8-24 cm · &lt;5 cm = oligoamnios · &gt;25 cm = polyhydramnios.</div></div>
+      <div class="ec"><div class="ec-num">Q12</div><div class="ec-txt">La dyspareunie profonde oriente vers :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','C')"><span class="el">A</span>Vaginisme primaire</button><button class="eo" onclick="eq(this,'B','C')"><span class="el">B</span>Vaginite candidosique</button><button class="eo" onclick="eq(this,'C','C')"><span class="el">C</span>Endométriose</button><button class="eo" onclick="eq(this,'D','C')"><span class="el">D</span>Hymen imperforé</button></div><div class="eans">✅ C — Dyspareunie PROFONDE = pathologie intra-abdominale, surtout endométriose.</div></div>
+      <div class="ec"><div class="ec-num">Q13</div><div class="ec-txt">Le syndrome de Sheehan est :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','C')"><span class="el">A</span>Nécrose rénale post-éclampsie</button><button class="eo" onclick="eq(this,'B','C')"><span class="el">B</span>Embolie pulmonaire post-partum</button><button class="eo" onclick="eq(this,'C','C')"><span class="el">C</span>Nécrose hypophysaire post-hémorragie massive du post-partum</button><button class="eo" onclick="eq(this,'D','C')"><span class="el">D</span>TVP post-hystérectomie</button></div><div class="eans">✅ C — Sheehan = nécrose hypophysaire par hémorragie massive → pan-hypopituitarisme.</div></div>
+      <div class="ec"><div class="ec-num">Q14</div><div class="ec-txt">Le placenta recouvrant total impose :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','B')"><span class="el">A</span>Voie basse avec surveillance étroite</button><button class="eo" onclick="eq(this,'B','B')"><span class="el">B</span>Césarienne OBLIGATOIRE</button><button class="eo" onclick="eq(this,'C','B')"><span class="el">C</span>Traitement médical seul</button><button class="eo" onclick="eq(this,'D','B')"><span class="el">D</span>Accouchement à domicile acceptable</button></div><div class="eans">✅ B — Recouvrant total = voie basse impossible = césarienne obligatoire.</div></div>
+      <div class="ec"><div class="ec-num">Q15</div><div class="ec-txt">La méthode du calendrier Ogino : cycle le plus court - 18 =</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','C')"><span class="el">A</span>Dernier jour fécond</button><button class="eo" onclick="eq(this,'B','C')"><span class="el">B</span>Jour d'ovulation</button><button class="eo" onclick="eq(this,'C','C')"><span class="el">C</span>1er jour fécond</button><button class="eo" onclick="eq(this,'D','C')"><span class="el">D</span>Début des règles suivantes</button></div><div class="eans">✅ C — Cycle court - 18 = 1er jour fécond · Cycle long - 11 = dernier jour fécond.</div></div>
+      <div class="ec"><div class="ec-num">Q16</div><div class="ec-txt">La durée de la délivrance est de :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','C')"><span class="el">A</span>1-2 minutes</button><button class="eo" onclick="eq(this,'B','C')"><span class="el">B</span>1 heure</button><button class="eo" onclick="eq(this,'C','C')"><span class="el">C</span>20-30 minutes</button><button class="eo" onclick="eq(this,'D','C')"><span class="el">D</span>3-4 heures</button></div><div class="eans">✅ C — Délivrance : 20-30 minutes (naissance jusqu'à expulsion placenta).</div></div>
+      <div class="ec"><div class="ec-num">Q17</div><div class="ec-txt">La principale CI des COC parmi :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','D')"><span class="el">A</span>Nulliparité</button><button class="eo" onclick="eq(this,'B','D')"><span class="el">B</span>Âge &lt;25 ans</button><button class="eo" onclick="eq(this,'C','D')"><span class="el">C</span>Acné légère</button><button class="eo" onclick="eq(this,'D','D')"><span class="el">D</span>Allaitement &lt;6 semaines post-partum</button></div><div class="eans">✅ D — COC CI : grossesse, allaitement &lt;6 sem., cancer sein, cardiopathie ischémique, anti-TB/antiépileptiques.</div></div>
+      <div class="ec"><div class="ec-num">Q18</div><div class="ec-txt">Le risque de placenta accreta pour &gt;4 césariennes + Prævia est :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','C')"><span class="el">A</span>10%</button><button class="eo" onclick="eq(this,'B','C')"><span class="el">B</span>30%</button><button class="eo" onclick="eq(this,'C','C')"><span class="el">C</span>&gt;60%</button><button class="eo" onclick="eq(this,'D','C')"><span class="el">D</span>100%</button></div><div class="eans">✅ C — &gt;4 césariennes + placenta prævia = risque accreta &gt;60%.</div></div>
+      <div class="ec"><div class="ec-num">Q19</div><div class="ec-txt">Les phosphènes dans la pré-éclampsie sont :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','B')"><span class="el">A</span>Douleurs épigastriques</button><button class="eo" onclick="eq(this,'B','B')"><span class="el">B</span>Troubles visuels (perception de flashes lumineux)</button><button class="eo" onclick="eq(this,'C','B')"><span class="el">C</span>Acouphènes (bourdonnements)</button><button class="eo" onclick="eq(this,'D','B')"><span class="el">D</span>Céphalées occipitales</button></div><div class="eans">✅ B — Phosphènes = flashes lumineux = signe fonctionnel de gravité de la pré-éclampsie.</div></div>
+      <div class="ec"><div class="ec-num">Q20</div><div class="ec-txt">La confirmation de la rupture utérine se fait par :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','C')"><span class="el">A</span>Échographie abdominale</button><button class="eo" onclick="eq(this,'B','C')"><span class="el">B</span>Toucher vaginal</button><button class="eo" onclick="eq(this,'C','C')"><span class="el">C</span>Laparotomie</button><button class="eo" onclick="eq(this,'D','C')"><span class="el">D</span>IRM pelvienne</button></div><div class="eans">✅ C — Rupture utérine = confirmée par laparotomie.</div></div>
+      <div class="ec"><div class="ec-num">Q21</div><div class="ec-txt">Dans le polyhydramnios, la 1ère cause identifiable est :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','C')"><span class="el">A</span>HTA</button><button class="eo" onclick="eq(this,'B','C')"><span class="el">B</span>Grossesse multiple</button><button class="eo" onclick="eq(this,'C','C')"><span class="el">C</span>Diabète maternel</button><button class="eo" onclick="eq(this,'D','C')"><span class="el">D</span>Atrésie œsophage</button></div><div class="eans">✅ C — Diabète maternel = 1ère cause identifiable. 50-60% restent idiopathiques.</div></div>
+      <div class="ec"><div class="ec-num">Q22</div><div class="ec-txt">La cytostéatonécrose à la mammographie : image :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','B')"><span class="el">A</span>Opacité dense homogène</button><button class="eo" onclick="eq(this,'B','B')"><span class="el">B</span>Radio-claire cerclée "en bulle de savon"</button><button class="eo" onclick="eq(this,'C','B')"><span class="el">C</span>Calcifications diffuses</button><button class="eo" onclick="eq(this,'D','B')"><span class="el">D</span>Masse irrégulière spiculée</button></div><div class="eans">✅ B — Cytostéatonécrose = "en bulle de savon" = pathognomonique.</div></div>
+      <div class="ec"><div class="ec-num">Q23</div><div class="ec-txt">Le FDR principal du HRP (40-50% des cas) est :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','B')"><span class="el">A</span>Traumatisme abdominal</button><button class="eo" onclick="eq(this,'B','B')"><span class="el">B</span>HTA gravidique / pré-éclampsie</button><button class="eo" onclick="eq(this,'C','B')"><span class="el">C</span>Tabagisme</button><button class="eo" onclick="eq(this,'D','B')"><span class="el">D</span>Multiparité</button></div><div class="eans">✅ B — HTA/pré-éclampsie = principal FDR du HRP (40-50%).</div></div>
+      <div class="ec"><div class="ec-num">Q24</div><div class="ec-txt">L'épisiotomie médiane présente quel risque spécifique ?</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','C')"><span class="el">A</span>Hémorragie plus importante</button><button class="eo" onclick="eq(this,'B','C')"><span class="el">B</span>Infection plus fréquente</button><button class="eo" onclick="eq(this,'C','C')"><span class="el">C</span>Atteinte du sphincter anal</button><button class="eo" onclick="eq(this,'D','C')"><span class="el">D</span>Cicatrisation plus lente</button></div><div class="eans">✅ C — Épisiotomie médiane : risque d'atteinte du sphincter anal → d'où préférence pour la médio-latérale à 45°.</div></div>
+      <div class="ec"><div class="ec-num">Q25</div><div class="ec-txt">L'utérus cicatriciel augmente le risque de :</div><div class="eo-wrap"><button class="eo" onclick="eq(this,'A','D')"><span class="el">A</span>HRP seul</button><button class="eo" onclick="eq(this,'B','D')"><span class="el">B</span>HTA seul</button><button class="eo" onclick="eq(this,'C','D')"><span class="el">C</span>Rupture utérine seule</button><button class="eo" onclick="eq(this,'D','D')"><span class="el">D</span>Placenta prævia + Rupture utérine + Placenta accreta</button></div><div class="eans">✅ D — Utérus cicatriciel = FDR de placenta prævia, rupture utérine ET placenta accreta.</div></div>
+    </div>
+
+    <!-- COMPLETER -->
+    <div class="epanel" id="ep2">
+      <div class="ec"><div class="ec-num">Compléter 1</div><div class="ec-txt">L'hystérectomie ________ (ou de Wertheim) comprend : utérus + col + vagin supérieur + paramètre + ganglions. Indiquée pour les cancers gynécologiques.</div><input class="cinp" placeholder="Votre réponse..."><div class="eans" style="display:block;margin-top:.6rem">✅ Réponse : <strong>RADICALE</strong></div></div>
+      <div class="ec"><div class="ec-num">Compléter 2</div><div class="ec-txt">L'accouchement comporte 3 phases : ________, ________ et ________.</div><input class="cinp" placeholder="Votre réponse..."><div class="eans" style="display:block;margin-top:.6rem">✅ Réponse : <strong>DILATATION · EXPULSION · DÉLIVRANCE</strong></div></div>
+      <div class="ec"><div class="ec-num">Compléter 3</div><div class="ec-txt">Dans le HRP, le principal FDR représentant 40-50% des cas est : ________.</div><input class="cinp" placeholder="Votre réponse..."><div class="eans" style="display:block;margin-top:.6rem">✅ Réponse : <strong>HTA GRAVIDIQUE / PRÉ-ÉCLAMPSIE</strong></div></div>
+      <div class="ec"><div class="ec-num">Compléter 4</div><div class="ec-txt">La pré-éclampsie sévère se définit par une oligurie inférieure à _______ ml par 24 heures.</div><input class="cinp" placeholder="Votre réponse..."><div class="eans" style="display:block;margin-top:.6rem">✅ Réponse : <strong>500 ml/24h</strong></div></div>
+      <div class="ec"><div class="ec-num">Compléter 5</div><div class="ec-txt">HELLP = Hémolyse + Élévation des enzymes ________ + Thrombopénie (Low Platelets).</div><input class="cinp" placeholder="Votre réponse..."><div class="eans" style="display:block;margin-top:.6rem">✅ Réponse : <strong>HÉPATIQUES</strong></div></div>
+      <div class="ec"><div class="ec-num">Compléter 6</div><div class="ec-txt">La MAMA est efficace pendant _______ mois si l'allaitement est exclusif et la patiente en aménorrhée.</div><input class="cinp" placeholder="Votre réponse..."><div class="eans" style="display:block;margin-top:.6rem">✅ Réponse : <strong>6 MOIS</strong></div></div>
+      <div class="ec"><div class="ec-num">Compléter 7</div><div class="ec-txt">La classification de ________ évalue la gravité du HRP en 3 grades (I, II, III A et III B).</div><input class="cinp" placeholder="Votre réponse..."><div class="eans" style="display:block;margin-top:.6rem">✅ Réponse : <strong>SHER</strong></div></div>
+      <div class="ec"><div class="ec-num">Compléter 8</div><div class="ec-txt">La tumeur phyllode de grade _______ est un sarcome avec risque de métastases pulmonaires par voie hématogène.</div><input class="cinp" placeholder="Votre réponse..."><div class="eans" style="display:block;margin-top:.6rem">✅ Réponse : <strong>III</strong></div></div>
+      <div class="ec"><div class="ec-num">Compléter 9</div><div class="ec-txt">Après vasectomie, les rapports non protégés sont sûrs après _______ mois ou _______ éjaculations (spermogramme négatif).</div><input class="cinp" placeholder="Votre réponse..."><div class="eans" style="display:block;margin-top:.6rem">✅ Réponse : <strong>3 MOIS / 20 ÉJACULATIONS</strong></div></div>
+      <div class="ec"><div class="ec-num">Compléter 10</div><div class="ec-txt">Le syndrome de Sheehan est une nécrose ________ survenant après une hémorragie massive du post-partum.</div><input class="cinp" placeholder="Votre réponse..."><div class="eans" style="display:block;margin-top:.6rem">✅ Réponse : <strong>HYPOPHYSAIRE</strong></div></div>
+    </div>
+
+    <!-- RELIER -->
+    <div class="epanel" id="ep3">
+      <div class="ec"><div class="ec-num">Relier 1</div><div class="ec-txt">Associez chaque terme à sa caractéristique :</div>
+        <div class="rrow"><div class="ri">A. Fibroadénome</div><div class="rarr">→</div><div class="ri">3. Tumeur bénigne solide la plus fréquente, 20-30 ans, mobile</div></div>
+        <div class="rrow"><div class="ri">B. Anneau de Bandl</div><div class="rarr">→</div><div class="rarr">→</div><div class="ri">1. Signe TARDIF de rupture utérine (utérus en sablier)</div></div>
+        <div class="rrow"><div class="ri">C. MAMA</div><div class="rarr">→</div><div class="ri">5. Allaitement exclusif + aménorrhée + &lt;6 mois</div></div>
+        <div class="rrow"><div class="ri">D. Phosphènes</div><div class="rarr">→</div><div class="ri">2. Troubles visuels (flashes) = signe gravité PE</div></div>
+        <div class="rrow"><div class="ri">E. Prævia recouvrant</div><div class="rarr">→</div><div class="ri">4. Césarienne OBLIGATOIRE</div></div>
+        <div class="eans" style="display:block">✅ A→3 · B→1 · C→5 · D→2 · E→4</div>
+      </div>
+      <div class="ec"><div class="ec-num">Relier 2</div><div class="ec-txt">Classification Sher du HRP :</div>
+        <div class="rrow"><div class="ri">A. Grade I</div><div class="rarr">→</div><div class="ri">2. Métrorragie minimale isolée</div></div>
+        <div class="rrow"><div class="ri">B. Grade II</div><div class="rarr">→</div><div class="ri">3. Symptomatologie complète, enfant vivant</div></div>
+        <div class="rrow"><div class="ri">C. Grade III A</div><div class="rarr">→</div><div class="ri">1. Mort fœtale sans CIVD</div></div>
+        <div class="rrow"><div class="ri">D. Grade III B</div><div class="rarr">→</div><div class="ri">4. Mort fœtale avec CIVD</div></div>
+        <div class="rrow"><div class="ri">E. Sheehan</div><div class="rarr">→</div><div class="ri">5. Nécrose hypophysaire post-hémorragie</div></div>
+        <div class="eans" style="display:block">✅ A→2 · B→3 · C→1 · D→4 · E→5</div>
+      </div>
+      <div class="ec"><div class="ec-num">Relier 3</div><div class="ec-txt">Méthode contraceptive et mécanisme :</div>
+        <div class="rrow"><div class="ri">A. COC</div><div class="rarr">→</div><div class="ri">3. Inhibition FSH/LH + coagulation glaire + endomètre</div></div>
+        <div class="rrow"><div class="ri">B. DIU cuivre</div><div class="rarr">→</div><div class="ri">1. Interfère spermatozoïdes + nidation</div></div>
+        <div class="rrow"><div class="ri">C. Spermicides</div><div class="rarr">→</div><div class="ri">4. Désagrège membrane cellulaire spermatozoïdes (nonoxynol-9)</div></div>
+        <div class="rrow"><div class="ri">D. Vasectomie</div><div class="rarr">→</div><div class="ri">2. Bloque conduits éjaculatoires</div></div>
+        <div class="rrow"><div class="ri">E. MAMA</div><div class="rarr">→</div><div class="ri">5. Succion → ↓GnRH → ↓LH/FSH → anovulation</div></div>
+        <div class="eans" style="display:block">✅ A→3 · B→1 · C→4 · D→2 · E→5</div>
+      </div>
+      <div class="ec"><div class="ec-num">Relier 4</div><div class="ec-txt">Tumeur mammaire et caractéristique :</div>
+        <div class="rrow"><div class="ri">A. Papillome intra-galact.</div><div class="rarr">→</div><div class="ri">2. Écoulement séreux/sanglant, 45-50 ans</div></div>
+        <div class="rrow"><div class="ri">B. Hamartome</div><div class="rarr">→</div><div class="ri">4. "Sein dans le sein"</div></div>
+        <div class="rrow"><div class="ri">C. Cytostéatonécrose</div><div class="rarr">→</div><div class="ri">1. Image "en bulle de savon"</div></div>
+        <div class="rrow"><div class="ri">D. Kyste simple</div><div class="rarr">→</div><div class="ri">3. Lacune anéchogène + renforcement postérieur</div></div>
+        <div class="rrow"><div class="ri">E. Fibroadénome</div><div class="rarr">→</div><div class="ri">5. Nodule mobile, 20-30 ans, taille 2-3 cm</div></div>
+        <div class="eans" style="display:block">✅ A→2 · B→4 · C→1 · D→3 · E→5</div>
+      </div>
+      <div class="ec"><div class="ec-num">Relier 5</div><div class="ec-txt">Présentation fœtale et repère au TV :</div>
+        <div class="rrow"><div class="ri">A. Sommet</div><div class="rarr">→</div><div class="ri">4. Fontanelle lambdatique</div></div>
+        <div class="rrow"><div class="ri">B. Front</div><div class="rarr">→</div><div class="ri">1. Nez fœtal</div></div>
+        <div class="rrow"><div class="ri">C. Face</div><div class="rarr">→</div><div class="ri">3. Menton fœtal</div></div>
+        <div class="rrow"><div class="ri">D. Bregmatique</div><div class="rarr">→</div><div class="ri">2. Fontanelle bregmatique (grande)</div></div>
+        <div class="rrow"><div class="ri">E. Épaule</div><div class="rarr">→</div><div class="ri">5. Épaule (poche rompue)</div></div>
+        <div class="eans" style="display:block">✅ A→4 · B→1 · C→3 · D→2 · E→5</div>
+      </div>
+    </div>
+
+    <!-- VRAI FAUX -->
+    <div class="epanel" id="ep4">
+      <div class="ec"><div class="ec-num">Vrai/Faux 1</div><div class="ec-txt">Le placenta prævia latéral impose une césarienne car la voie basse est impossible.</div><div class="vfrow"><button class="vfbtn" onclick="vf(this,'V','F')">✓ VRAI</button><button class="vfbtn" onclick="vf(this,'F','F')">✗ FAUX</button></div><div class="eans" style="display:block;margin-top:.6rem">✅ FAUX — Seul le recouvrant TOTAL impose la césarienne. Le latéral peut permettre la voie basse.</div></div>
+      <div class="ec"><div class="ec-num">Vrai/Faux 2</div><div class="ec-txt">Dans le vrai travail, les contractions ne sont pas abolies par l'analgésie.</div><div class="vfrow"><button class="vfbtn" onclick="vf(this,'V','V')">✓ VRAI</button><button class="vfbtn" onclick="vf(this,'F','V')">✗ FAUX</button></div><div class="eans" style="display:block;margin-top:.6rem">✅ VRAI — Critère clé de distinction faux/vrai travail.</div></div>
+      <div class="ec"><div class="ec-num">Vrai/Faux 3</div><div class="ec-txt">La pré-éclampsie peut récidiver avec un risque de 20-25% lors d'une prochaine grossesse.</div><div class="vfrow"><button class="vfbtn" onclick="vf(this,'V','V')">✓ VRAI</button><button class="vfbtn" onclick="vf(this,'F','V')">✗ FAUX</button></div><div class="eans" style="display:block;margin-top:.6rem">✅ VRAI — Récidive de 20-25% → justifie aspirine préventive dès 12 SA.</div></div>
+      <div class="ec"><div class="ec-num">Vrai/Faux 4</div><div class="ec-txt">Le fibroadénome mammaire augmente de volume après la ménopause.</div><div class="vfrow"><button class="vfbtn" onclick="vf(this,'V','F')">✓ VRAI</button><button class="vfbtn" onclick="vf(this,'F','F')">✗ FAUX</button></div><div class="eans" style="display:block;margin-top:.6rem">✅ FAUX — Le fibroadénome DIMINUE après la ménopause (augmente pendant la grossesse).</div></div>
+      <div class="ec"><div class="ec-num">Vrai/Faux 5</div><div class="ec-txt">L'HRP représente 30% des hémorragies du 3e trimestre.</div><div class="vfrow"><button class="vfbtn" onclick="vf(this,'V','V')">✓ VRAI</button><button class="vfbtn" onclick="vf(this,'F','V')">✗ FAUX</button></div><div class="eans" style="display:block;margin-top:.6rem">✅ VRAI — HRP = 30% des hémorragies du 3e trimestre et 20-35% de la mortalité périnatale.</div></div>
+    </div>
+
+    <!-- BONUS -->
+    <div class="epanel" id="ep5">
+      <div class="bcard"><div class="btitle">⭐ Bonus 1 — Cas Clinique Intégrateur</div><div class="bcont"><p>Femme 32 ans, G3P2, 36 SA. Arrive aux urgences : douleur abdominale brutale et intense depuis 2h, métrorragies noirâtres peu abondantes, utérus "dur comme du bois". TA : 160/110 mmHg. BCF ralentis.</p><br><p><strong>Q1 :</strong> Diagnostic le plus probable ? Grade Sher ?</p><p><strong>Q2 :</strong> 3 examens biologiques urgents ?</p><p><strong>Q3 :</strong> Conduite à tenir immédiate ?</p><br><p><strong>✅ R1 :</strong> HRP (DPPNI) — Grade II de Sher (symptomatologie complète, enfant vivant mais BCF ralentis → souffrance fœtale aiguë). L'HTA associée est son principal FDR.</p><p><strong>✅ R2 :</strong> NFS + plaquettes · Fibrinogène/TP/TCA (recherche CIVD) · Bilan rénal (créatinine, acide urique)</p><p><strong>✅ R3 :</strong> VVP + remplissage vasculaire · Transfusion si besoin · Surveillance maternelle (TA, diurèse) et fœtale (RCF) · CÉSARIENNE EN URGENCE + traitement pré-éclampsie associée</p></div></div>
+      <div class="bcard"><div class="btitle">⭐ Bonus 2 — Tableau Différentiel Essentiel</div><div class="bcont"><p>Les 3 urgences hémorragiques du 3e trimestre à maîtriser absolument :</p><table><tr><th>Critère</th><th style="color:#f9a8d4">Placenta Prævia</th><th style="color:#fca5a5">HRP</th><th style="color:#fdba74">Rupture Utérine</th></tr><tr><td>Douleur</td><td style="color:#86efac">ABSENTE</td><td style="color:#fca5a5">INTENSE, permanente</td><td style="color:#fdba74">Sur cicatrice (masquée péridurale)</td></tr><tr><td>Saignement</td><td style="color:#86efac">Rouge vif, abondant</td><td style="color:#fca5a5">Noirâtre, incoagulable</td><td style="color:#fdba74">Variable, intra-abdominal</td></tr><tr><td>Utérus</td><td style="color:#86efac">Souple</td><td style="color:#fca5a5">Dur "comme bois"</td><td style="color:#fdba74">En sablier (Bandl)</td></tr><tr><td>Confirmation</td><td style="color:#86efac">Échographie</td><td style="color:#fca5a5">Clinique &gt; Écho</td><td style="color:#fdba74">Laparotomie</td></tr></table></div></div>
+    </div>
+
+    <!-- CORRECTION -->
+    <div class="epanel" id="ep6">
+      <div class="corr-wrap">
+        <div class="corr-title">✅ Correction — 7 Questions Fondamentales</div>
+        <div class="corr-item"><div class="corr-q">1. Comment différencier HRP et Placenta Prævia en 3 critères ?</div><div class="corr-r"><span class="ck">HRP</span> Douleur intense + Métrorragies noirâtres incoagulables + Utérus dur "comme bois"<br><span class="ck">PRÆVIA</span> INDOLORE + Sang rouge vif + Utérus souple<br><em>Mnémotechnique : HRP = DOULEUR+NOIR+DUR · Prævia = INDOLORE+ROUGE+SOUPLE</em></div></div>
+        <div class="corr-item"><div class="corr-q">2. Signes de gravité de la pré-éclampsie à connaître absolument ?</div><div class="corr-r"><span class="ck">Fonctionnels</span> Céphalées + Phosphènes (flashes visuels) + Acouphènes + Douleurs épigastriques "en barre"<br><span class="ck">Physiques</span> TA ≥160/110 + Œdèmes brutaux + Oligurie &lt;500ml/24h + ROT vifs<br><span class="ck">Biologiques</span> Protéinurie &gt;3g/24h + Uricémie &gt;360µmol/L + Plaquettes &lt;100.000 + Cytolyse hépatique → HELLP</div></div>
+        <div class="corr-item"><div class="corr-q">3. Quelles sont les 3 phases de l'accouchement et leurs durées ?</div><div class="corr-r"><span class="ck">Dilatation</span> Primipare 12h / Multipare 6-7h (jusqu'à 10 cm)<br><span class="ck">Expulsion</span> Primipare 1h / Multipare 30 min (3 temps : Engagement → Descente+Rotation → Dégagement)<br><span class="ck">Délivrance</span> 20-30 min (Décollement → Expulsion → Hémostase utérine)</div></div>
+        <div class="corr-item"><div class="corr-q">4. Classification Sher du HRP ?</div><div class="corr-r"><span class="ck">Grade I</span> Discret — métrorragie minimale<br><span class="ck">Grade II</span> Modéré — symptomatologie complète, enfant VIVANT<br><span class="ck">III A</span> Mort fœtale SANS CIVD<br><span class="ck">III B</span> Mort fœtale AVEC CIVD (fibrinogène &lt;1g/L + plaquettes &lt;100.000)</div></div>
+        <div class="corr-item"><div class="corr-q">5. Conditions d'efficacité de la MAMA ?</div><div class="corr-r">① Allaitement EXCLUSIF (aucun biberon) ② 6-10 tétées/jour ③ Aménorrhée présente ④ &lt;6 mois post-partum<br>Mécanisme : Succion → ↓GnRH → ↓LH/FSH → anovulation<br>Taux d'échec : 0,9-1,2% si conditions TOUTES respectées</div></div>
+        <div class="corr-item"><div class="corr-q">6. Contre-indications absolues des COC ?</div><div class="corr-r">Grossesse · Allaitement &lt;6 semaines · Cancer du sein · Cardiopathie ischémique<br>HTA non contrôlée · Anti-tuberculeux et antiépileptiques (interactions)<br>Diabète avec complications · Thrombophilie connue · Migraine avec aura<br><em>Mnémotechnique : GROSSESSE + CANCER SEIN + THROMBOSE + INTERACTIONS</em></div></div>
+        <div class="corr-item"><div class="corr-q">7. Diagnostics différentiels des hémorragies du 3e trimestre ?</div><div class="corr-r"><span class="ck">Placenta Prævia</span> Indolore + rouge vif + utérus souple · Diagnostic : échographie<br><span class="ck">HRP</span> Douleur + noirâtre + utérus dur · 30% des H3T · FDR : HTA 40-50%<br><span class="ck">Rupture utérine</span> Douleur cicatrice + anneau Bandl + urines sanglantes · Confirmation : laparotomie<br><span class="ck">Hémorragie Benckiser</span> Hémorragie fœtale = urgence fœtale</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- ===================== À RETENIR ===================== -->
+<div id="retenir">
+<section class="ret-sec">
+  <div class="ret-in">
+    <div class="ret-hero">
+      <h2>⭐ L'Essentiel à Retenir</h2>
+      <p>10 fiches synthèse · Le minimum vital pour tout examen</p>
+    </div>
+    <div class="ret-grid">
+      <div class="rc"><h3>🔬 Hystérectomie</h3><ul><li><span class="hl">Totale</span> = corps + col (± ovaires)</li><li><span class="hl">Subtotale</span> = col conservé</li><li><span class="hl">Radicale (Wertheim)</span> = Cancer</li><li>>90% pour conditions <span class="hl">bénignes</span></li><li>Anticoagulants <span class="hl">dès J0</span></li><li>3 voies : abdo / laparo / vagin</li><li>Complications tardives : prolapsus vésical/rectal</li></ul></div>
+      <div class="rc"><h3>🩺 Lésions du Sein</h3><ul><li>Fibroadénome = <span class="hl">+ fréquent</span>, 20-30 ans</li><li>Phyllode Grade III = sarcome → <span class="hl">méta hématogènes pulmonaires</span></li><li>Papillome = <span class="hl">écoulement sanglant</span> 45-50 ans</li><li>Kyste = anéchogène + <span class="hl">renforcement post.</span></li><li>Fibro-kystique = péri-ménopause, <span class="hl">progestatifs 2e partie cycle</span></li><li>Cytostéatonécrose = <span class="hl">"bulle de savon"</span></li><li>Fibroadénome : ↑ grossesse, <span class="hl">↓ ménopause</span></li></ul></div>
+      <div class="rc"><h3>💬 Plainte Sexuelle</h3><ul><li>3 entités : <span class="hl">Vaginisme · Dyspareunie · Frigidité</span></li><li>Évoquée <span class="hl">en fin de consultation</span></li><li>Vaginisme = contraction involontaire (5-10%)</li><li>Dyspareunie profonde → <span class="hl">endométriose</span></li><li>Frigidité : <span class="hl">causes psycho dominent</span></li><li>Vaginisme réfractaire : <span class="hl">toxine botulique</span></li><li>Rokitansky = vaginisme + <span class="hl">aménorrhée primaire</span></li></ul></div>
+      <div class="rc"><h3>👶 Accouchement Normal</h3><ul><li><span class="hl">Dilatation → Expulsion → Délivrance</span></li><li>Dilatation : <span class="hl">12h primipare / 6-7h multipare</span></li><li>Délivrance : <span class="hl">20-30 min</span></li><li>Sommet = <span class="hl">95%</span> des présentations</li><li>PRP = <span class="hl">10,5 cm</span></li><li>Vrai travail : contractions <span class="hl">non abolies</span> par analgesie</li><li>Épisiotomie médiane : risque <span class="hl">sphincter anal</span></li></ul></div>
+      <div class="rc"><h3>🩸 Placenta Prævia</h3><ul><li>Métrorragies <span class="hl">INDOLORES + rouge vif</span></li><li>Utérus <span class="hl">SOUPLE</span></li><li>Recouvrant total → <span class="hl">Césarienne obligatoire</span></li><li>Rhésus− → <span class="hl">γ-globulines anti-D dans 72h</span></li><li>&lt;34 SA → <span class="hl">corticothérapie</span> (maturation pulm.)</li><li>&gt;4 césariennes = risque accreta <span class="hl">&gt;60%</span></li></ul></div>
+      <div class="rc"><h3>⚡ HRP / DPPNI</h3><ul><li><span class="hl">DOULEUR + NOIR + DUR</span> = triade du HRP</li><li>FDR principal : <span class="hl">HTA/pré-éclampsie 40-50%</span></li><li>CIVD : fibrinogène <span class="hl">&lt;1g/L</span> + plaquettes &lt;100.000</li><li>Sher III B = mort fœtale + <span class="hl">CIVD</span></li><li>Utérus Couvelaire = <span class="hl">apoplectique</span></li><li>Sheehan = nécrose <span class="hl">hypophysaire</span></li><li>Récidive : 10-15% (1 ATCD) / <span class="hl">25-45% (2 ATCD)</span></li></ul></div>
+      <div class="rc"><h3>⛑️ Rupture Utérine</h3><ul><li>FDR n°1 : <span class="hl">utérus cicatriciel</span></li><li>Anneau de Bandl = signe <span class="hl">TARDIF</span></li><li>Urines sanglantes = <span class="hl">plaie vésicale</span></li><li>Confirmation : <span class="hl">laparotomie</span></li><li>Péridurale masque la <span class="hl">douleur cicatrice</span></li><li>Utérotoniques intempestifs = FDR <span class="hl">iatrogène</span></li></ul></div>
+      <div class="rc"><h3>💉 HTA &amp; Grossesse</h3><ul><li>8% des grossesses</li><li>PE sévère : TA ≥160/110 + protéinurie &gt;5g/24h + oligurie <span class="hl">&lt;500ml</span></li><li>Signes gravité : <span class="hl">céphalées + phosphènes + acouphènes</span></li><li>HELLP = <span class="hl">Hémolyse + Enzymes hépatiques + Low Platelets</span></li><li>Aspirine 100mg dès <span class="hl">12 SA</span></li><li>Récidive : <span class="hl">20-25%</span></li></ul></div>
+      <div class="rc"><h3>💧 Polyhydramnios</h3><ul><li>ILA <span class="hl">&gt;25 cm</span> (normal : 8-24 cm)</li><li>1ère cause : <span class="hl">diabète maternel</span></li><li>Idiopathique : <span class="hl">50-60%</span></li><li>Atrésie œsophage → <span class="hl">défaut déglutition</span></li><li>Risque : <span class="hl">prolapsus cordon</span>, atonie utérine</li><li>Ttt sévère : <span class="hl">amnioréduction + indométacine</span></li></ul></div>
+      <div class="rc"><h3>🌿 Planification Familiale</h3><ul><li>MAMA : allaitement exclusif + aménorrhée, <span class="hl">6 mois</span></li><li>Ogino : cycle court - <span class="hl">18</span> = 1er jour fécond</li><li>COC : inhibe <span class="hl">FSH/LH</span> · CI : cancer sein, cardiopathie</li><li>DIU cuivre : <span class="hl">5 ans</span>, retour fécondité immédiat</li><li>Urgence : COC <span class="hl">72h</span> · Postinor <span class="hl">48h</span></li><li>Ligature trompes : 48h OU <span class="hl">6 semaines</span> post-partum</li><li>CI ligature : <span class="hl">entre 7 et 42 jours</span></li></ul></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <p><strong>GynObs — Fiches de Révision Intégrales</strong> · 4ème Année Médecine · UNIFA</p>
+  <p style="margin-top:.3rem">10 chapitres · 100+ QCM · Évaluation complète · Basé sur vos documents de cours</p>
+</footer>
+
+<script>
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+
+function cq(qid,sel,cor){
+  const q=document.getElementById(qid);
+  q.querySelectorAll('.qo').forEach(b=>{
+    b.disabled=true;
+    const l=b.querySelector('.ql').textContent;
+    if(l===cor)b.classList.add('cor');
+    else if(l===sel)b.classList.add('wrg');
+  });
+  document.getElementById('a-'+qid).style.display='block';
+}
+
+function eq(btn,sel,cor){
+  const card=btn.closest('.ec');
+  card.querySelectorAll('.eo').forEach(b=>{
+    b.disabled=true;
+    const l=b.querySelector('.el').textContent;
+    if(l===cor)b.classList.add('cor');
+    else if(l===sel)b.classList.add('wrg');
+  });
+  const a=card.querySelector('.eans');
+  if(a)a.style.display='block';
+}
+
+function vf(btn,sel,cor){
+  const card=btn.closest('.ec');
+  card.querySelectorAll('.vfbtn').forEach(b=>b.disabled=true);
+  if(sel===cor){btn.style.background='rgba(22,163,74,.3)';btn.style.borderColor='#4ade80';}
+  else{btn.style.background='rgba(220,38,38,.3)';btn.style.borderColor='#f87171';}
+  card.querySelector('.eans').style.display='block';
+}
+
+function etab(el,pid){
+  document.querySelectorAll('.etab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.epanel').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById(pid).classList.add('on');
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
+</body>
+</html>
